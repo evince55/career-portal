@@ -5,7 +5,7 @@
 
 const EMAIL = 'eugene.vince55@gmail.com';
 const GITHUB = 'https://github.com/evince55';
-const LINKEDIN = 'https://www.linkedin.com/in/eugene-vincent-42472024b';
+const LINKEDIN = 'https://www.linkedin.com/in/eugenevincent';
 const HOMELAB_EPOCH = Date.UTC(2024, 0, 15);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
