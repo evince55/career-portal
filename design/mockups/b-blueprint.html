@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup B · Blueprint — Eugene Vincent</title>
+<style>
+/* Direction B — "Blueprint".
+   Deep drafting navy on a fine grid, white line-work, safety-yellow for
+   annotations and live values only. The hero is a schematic of the real system
+   serving this page, with the cluster's live readings called out on it. */
+@font-face { font-family: "Grotesk"; src: url("../../fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Mono"; src: url("../../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 700; }
+:root {
+  --navy: #0c2136; --navy-2: #112a44; --line: #3d5d7f; --line-2: #244263;
+  --ink: #eaf1f8; --ink-2: #a8bcd0; --ink-3: #6f8aa6;
+  --mark: #f5c542;   /* annotations + live values only */
+  --sans: "Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Mono", ui-monospace, "SF Mono", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased;
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+a { color: inherit; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid var(--line-2); }
+.brand { font: 600 15px var(--mono); text-decoration: none; letter-spacing: .02em; }
+.brand::before { content: ""; display: inline-block; width: 10px; height: 10px; border: 1.5px solid var(--mark); margin-right: 10px; transform: rotate(45deg); vertical-align: 1px; }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font: 13.5px var(--mono); }
+.nav a { text-decoration: none; color: var(--ink-2); }
+.nav a[aria-current] { color: var(--ink); }
+
+.hero { padding: 56px 0 40px; }
+.hero .wrap { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 40px; align-items: center; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mark); margin: 0 0 18px; }
+h1 { font: 600 clamp(46px, 6.4vw, 80px)/0.98 var(--sans); letter-spacing: -0.035em; margin: 0 0 20px; }
+.lede { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin: 0 0 26px; }
+.lede b { color: var(--ink); font-weight: 600; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: 500 14px var(--mono); padding: 11px 16px; border: 1px solid var(--ink-2); text-decoration: none; }
+.btn--mark { background: var(--mark); border-color: var(--mark); color: var(--navy); font-weight: 600; }
+
+/* the schematic */
+.schem { width: 100%; height: auto; display: block; }
+.schem .box { fill: rgba(12,33,54,.85); stroke: var(--ink); stroke-width: 1.4; }
+.schem .box--hot { stroke: var(--mark); }
+.schem .t { fill: var(--ink); font: 600 13px var(--mono); }
+.schem .s { fill: var(--ink-3); font: 11px var(--mono); }
+.schem .wire { stroke: var(--ink-2); stroke-width: 1.3; fill: none; }
+.schem .flow { stroke: var(--mark); stroke-width: 1.6; fill: none; stroke-dasharray: 4 7; animation: flow 1.6s linear infinite; }
+.schem .callout { stroke: var(--mark); stroke-width: 1; fill: none; }
+.schem .cv { fill: var(--mark); font: 700 15px var(--mono); }
+.schem .ck { fill: var(--mark); font: 11px var(--mono); opacity: .85; }
+@keyframes flow { to { stroke-dashoffset: -22; } }
+@media (prefers-reduced-motion: reduce) { .schem .flow { animation: none; } }
+.schem-cap { font: 12px var(--mono); color: var(--ink-3); margin-top: 8px; text-align: right; }
+
+/* section header like a drawing label */
+.sec { padding: 56px 0 24px; }
+.sec__head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.sec__head h2 { font: 600 13px var(--mono); letter-spacing: .16em; text-transform: uppercase; margin: 0; color: var(--ink); }
+.sec__head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* project drawings: title block in the corner encodes real info */
+.dwgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.dwg { border: 1px solid var(--line); background: rgba(17,42,68,.72); display: flex; flex-direction: column; position: relative; }
+.dwg::before, .dwg::after { content: ""; position: absolute; width: 10px; height: 10px; border-color: var(--mark); border-style: solid; }
+.dwg::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.dwg::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+.dwg__fig { height: 150px; border-bottom: 1px solid var(--line-2); display: grid; place-items: center; padding: 14px; }
+.dwg__fig svg { width: 100%; height: 100%; }
+.dwg__fig .l { stroke: var(--ink-2); stroke-width: 1.3; fill: none; }
+.dwg__fig .m { stroke: var(--mark); stroke-width: 2; fill: none; }
+.dwg__fig .f { fill: var(--ink-3); font: 10px var(--mono); }
+.dwg__fig .fm { fill: var(--mark); font: 700 12px var(--mono); }
+.dwg__body { padding: 20px 22px 18px; flex: 1; }
+.dwg h3 { font: 600 22px/1.15 var(--sans); letter-spacing: -0.015em; margin: 0 0 8px; }
+.dwg p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+.dwg .keynum { font: 700 30px/1 var(--mono); color: var(--mark); }
+.dwg .keynum small { font: 400 12px var(--mono); color: var(--ink-2); display: block; margin-top: 6px; }
+.tblock { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); font: 11px var(--mono); }
+.tblock div { padding: 8px 12px; border-right: 1px solid var(--line-2); }
+.tblock div:nth-child(2n) { border-right: 0; }
+.tblock div:nth-child(n+3) { border-top: 1px solid var(--line-2); }
+.tblock span { display: block; color: var(--ink-3); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+
+.bg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.bg div { border-left: 2px solid var(--mark); padding: 2px 0 2px 16px; }
+.bg h4 { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
+.bg p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.bg b { color: var(--ink); }
+.foot { padding: 48px 0; font: 12px var(--mono); color: var(--ink-3); }
+
+.label { position: fixed; right: 16px; bottom: 16px; font: 700 12px var(--mono); background: var(--mark); color: var(--navy); padding: 8px 12px; }
+@media (max-width: 900px) {
+  .hero .wrap, .dwgs, .bg { grid-template-columns: 1fr; }
+  .nav ul { gap: 14px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Primary"><div class="wrap">
+  <a class="brand" href="#">eugene vincent</a>
+  <ul><li><a href="#" aria-current="page">work</a></li><li><a href="#">resume</a></li><li><a href="#">dashboard</a></li><li><a href="#">contact</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Seeking Summer 2027 SWE internships · Chicago</p>
+    <h1>Eugene Vincent</h1>
+    <p class="lede">CS at UIC, Chancellor’s Fellows Scholar. I build systems end to end and <b>measure them before I make claims</b> — including the one serving this page, drawn on the right with its live readings.</p>
+    <div class="btns"><a class="btn btn--mark" href="#">See the work</a><a class="btn" href="#">Resume</a></div>
+  </div>
+
+  <div>
+    <svg class="schem" viewBox="0 0 640 380" role="img" aria-labelledby="schem-t">
+      <title id="schem-t">Schematic of this site: your browser loads pages from Cloudflare Pages; a Pages Function serves /api/stats from KV; a cron in the k3s homelab pushes Prometheus readings from the PaperMC server into that store. Live: 95.2% uptime, 20 TPS, updated 4 minutes ago.</title>
+      <!-- wires -->
+      <path class="wire" d="M120 86 H232"/>
+      <path class="wire" d="M372 86 H452"/>
+      <path class="wire" d="M302 118 V180"/>
+            <path class="wire" d="M232 320 H140"/>
+      <path class="flow" d="M452 300 H372"/>
+      <path class="flow" d="M566 266 V118"/>
+      <!-- boxes -->
+      <rect class="box" x="20" y="56" width="100" height="60"/><text class="t" x="70" y="84" text-anchor="middle">browser</text><text class="s" x="70" y="102" text-anchor="middle">you are here</text>
+      <rect class="box" x="232" y="56" width="140" height="60"/><text class="t" x="302" y="84" text-anchor="middle">Cloudflare</text><text class="s" x="302" y="102" text-anchor="middle">Pages · CDN</text>
+      <rect class="box" x="452" y="56" width="140" height="60"/><text class="t" x="522" y="84" text-anchor="middle">/api/stats</text><text class="s" x="522" y="102" text-anchor="middle">Function + KV</text>
+      <rect class="box" x="232" y="180" width="140" height="68"/><text class="t" x="302" y="208" text-anchor="middle">static site</text><text class="s" x="302" y="226" text-anchor="middle">no framework</text>
+      <rect class="box box--hot" x="372" y="266" width="230" height="90"/><text class="t" x="487" y="292" text-anchor="middle">k3s homelab</text><text class="s" x="487" y="312" text-anchor="middle">Prometheus → cron push</text><text class="s" x="487" y="330" text-anchor="middle">Argo CD · Loki · Grafana</text>
+      <rect class="box" x="40" y="286" width="100" height="70"/><text class="t" x="90" y="316" text-anchor="middle">PaperMC</text><text class="s" x="90" y="334" text-anchor="middle">game server</text>
+      <path class="wire" d="M140 320 H372" />
+      <!-- callouts -->
+            <path class="callout" d="M552 150 V236"/>
+      <text class="cv" x="544" y="166" text-anchor="end">95.2%</text><text class="ck" x="544" y="182" text-anchor="end">uptime · 7d</text>
+      <text class="cv" x="544" y="214" text-anchor="end">20 TPS</text><text class="ck" x="544" y="230" text-anchor="end">updated 4m ago</text>
+      <path class="callout" d="M90 286 L60 250 H20"/>
+      <text class="cv" x="20" y="232">1 player</text><text class="ck" x="20" y="246">online now</text>
+    </svg>
+    <p class="schem-cap">fig. 1 — the system serving this page · values are live</p>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="sec" aria-labelledby="w">
+    <div class="sec__head"><h2 id="w">Selected work</h2></div>
+    <div class="dwgs">
+      <article class="dwg">
+        <div class="dwg__fig" aria-hidden="true">
+          <svg viewBox="0 0 240 110">
+            <line class="l" x1="20" y1="95" x2="230" y2="95"/>
+            <rect class="l" x="50" y="40" width="44" height="55"/><text class="f" x="72" y="34" text-anchor="middle">9.5 GB</text><text class="f" x="72" y="108" text-anchor="middle">0.62</text>
+            <rect class="m" x="140" y="18" width="44" height="77"/><text class="fm" x="162" y="12" text-anchor="middle">3.2 GB</text><text class="fm" x="162" y="108" text-anchor="middle">0.82</text>
+          </svg>
+        </div>
+        <div class="dwg__body">
+          <h3>LLMOps &amp; SLM Reproduction</h3>
+          <p>NVIDIA’s small-language-model conversion, reproduced twice on my own agent telemetry, verdicts fixed in advance.</p>
+          <p class="keynum">34%<small>of the memory, higher accuracy</small></p>
+        </div>
+        <div class="tblock"><div><span>stack</span>Python · QLoRA</div><div><span>tests</span>731</div><div><span>status</span>published</div><div><span>since</span>Jun 2026</div></div>
+      </article>
+
+      <article class="dwg">
+        <div class="dwg__fig" aria-hidden="true">
+          <svg viewBox="0 0 240 110">
+            <line class="l" x1="10" y1="60" x2="230" y2="60"/>
+            <path class="m" d="M10 60 C 30 60, 35 30, 55 32 S 80 70, 100 66 S 125 52, 140 56 S 170 86, 190 80 S 220 52, 230 50"/>
+            <g class="l"><line x1="32" y1="20" x2="32" y2="100"/><line x1="76" y1="20" x2="76" y2="100"/><line x1="120" y1="20" x2="120" y2="100"/><line x1="164" y1="20" x2="164" y2="100"/><line x1="208" y1="20" x2="208" y2="100"/></g>
+            <text class="f" x="10" y="16">10-band parametric EQ</text>
+          </svg>
+        </div>
+        <div class="dwg__body">
+          <h3>Aria</h3>
+          <p>A free, open-source iPhone player for music you own — real-time EQ with AutoEQ and plain-language search.</p>
+          <p class="keynum">475<small>iOS tests · zero dependencies</small></p>
+        </div>
+        <div class="tblock"><div><span>stack</span>SwiftUI</div><div><span>license</span>MIT</div><div><span>demo</span>2-min video</div><div><span>since</span>Jun 2026</div></div>
+      </article>
+
+      <article class="dwg">
+        <div class="dwg__fig" aria-hidden="true">
+          <svg viewBox="0 0 240 110">
+            <rect class="l" x="20" y="14" width="200" height="22"/><text class="f" x="120" y="29" text-anchor="middle">Argo CD · GitOps</text>
+            <rect class="l" x="20" y="44" width="96" height="22"/><text class="f" x="68" y="59" text-anchor="middle">Prometheus</text>
+            <rect class="l" x="124" y="44" width="96" height="22"/><text class="f" x="172" y="59" text-anchor="middle">Loki</text>
+            <rect class="m" x="20" y="74" width="200" height="24"/><text class="fm" x="120" y="90" text-anchor="middle">AI incident responder</text>
+          </svg>
+        </div>
+        <div class="dwg__body">
+          <h3>Homelab Platform</h3>
+          <p>One k3s node run like production, paging Discord with a local-model diagnosis before my users notice.</p>
+          <p class="keynum">14<small>alert rules · 12 ChatOps commands</small></p>
+        </div>
+        <div class="tblock"><div><span>stack</span>k3s · Argo CD</div><div><span>uptime</span>95.2% live</div><div><span>cost</span>$0 / mo</div><div><span>since</span>May 2026</div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="b">
+    <div class="sec__head"><h2 id="b">Background</h2></div>
+    <div class="bg">
+      <div><h4>Experience</h4><p><b>Shift Productivity Tools</b> — co-founded; React/TS dashboards that cut a caterer’s weekly tracking to 30 minutes.</p></div>
+      <div><h4>Competition</h4><p><b>4th nationally</b>, MOS U.S. Championship in Excel; Illinois champion with 1000/1000.</p></div>
+      <div><h4>Certified</h4><p><b>AZ-900</b> Azure Fundamentals · Python, Swift, C++, TypeScript</p></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">github.com/evince55 · linkedin.com/in/eugenevincent · drawn by hand, no framework</div></footer>
+<div class="label">Mockup B · Blueprint</div>
+</body>
+</html>
