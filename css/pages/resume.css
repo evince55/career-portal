@@ -200,3 +200,13 @@
   .rs-head { padding-top: var(--sp-7); }
   .rs-entry__head { flex-direction: column; }
 }
+
+/* Coursework line under the degree, and the "(student startup)" qualifier. */
+.rs-edu__note { margin: var(--sp-2) 0 0; color: var(--text-2); font-size: var(--fs-1); line-height: var(--lh-body); }
+.rs-entry__sub { font-family: var(--font-sans); font-size: var(--fs-1); color: var(--text-3); font-weight: 400; }
+.rs-entry__bullets a { color: var(--accent); text-underline-offset: 2px; }
+.rs-entry__bullets code { font-family: var(--font-mono); font-size: 0.9em; color: var(--text-1); }
+/* A repo link inside a chip should look like the chip, not a raw link. */
+.rs-entry__stack .chip a { color: inherit; text-decoration: none; }
+.rs-entry__stack .chip a:hover { color: var(--accent); }
+.rs-live__note { flex-basis: 100%; font-size: var(--fs-0); font-family: var(--font-mono); color: var(--warn); }
