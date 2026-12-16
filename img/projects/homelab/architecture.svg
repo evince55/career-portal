@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="homelab-arch-t homelab-arch-d">
+<title id="homelab-arch-t">Homelab architecture: Cloudflare to Traefik on k3s, Argo CD GitOps, Prometheus and Loki, AI-enriched alerts to Discord</title>
+<desc id="homelab-arch-d">Cloudflare sits at the edge in front of a single-node k3s v1.34 cluster, whose Traefik ingress routes by sub-path to Grafana. Argo CD (App-of-Apps) pulls the minecraft-monitoring repo from GitHub and reconciles every workload. The External Secrets Operator syncs secrets from Azure Key Vault. The PaperMC server exposes JMX metrics to Prometheus and logs to Loki via Promtail; Grafana queries both. On an alert, AlertManager sends to Discord directly and to the incident responder by webhook; the responder gathers PromQL and LogQL diagnostics, asks Ollama running MiniCPM5-2B for a root-cause summary, and posts the enriched alert to Discord. Source: evince55/minecraft-monitoring README.md and manifests/ (commit 2c3adf9) (README architecture and stack tables; manifests/alerting/discord-receiver.yaml; manifests/discord-bot/incident-responder-deployment.yaml; manifests/eso/cluster-secret-store.yaml; manifests/ingress/). The Cloudflare edge is taken from this site's homelab case study; the minecraft-monitoring manifests do not declare it.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#948d80"/></marker><marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a526"/></marker></defs>
+<rect width="1200" height="800" rx="18" fill="#15130f"/>
+<text x="48" y="62" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="600" fill="#efe9dd" text-anchor="start">Homelab: one k3s node, run like a platform</text>
+<text x="48" y="94" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="400" fill="#b3ac9f" text-anchor="start">Everything inside the cluster is declared in Git and reconciled by Argo CD. Highlighted: the alert path.</text>
+<rect x="40" y="140" width="220" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="54" y="166" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Cloudflare</text>
+<text x="54" y="187" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">edge in front of the cluster</text>
+<rect x="40" y="300" width="220" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="54" y="326" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">GitHub</text>
+<text x="54" y="347" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">minecraft-monitoring repo</text>
+<rect x="40" y="470" width="220" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="54" y="496" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Azure Key Vault</text>
+<text x="54" y="517" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">secrets source of truth</text>
+<rect x="940" y="650" width="220" height="62" rx="9" fill="#1c1915" stroke="#e0a526" stroke-width="2"/>
+<text x="954" y="676" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Discord</text>
+<text x="954" y="697" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">alerts + 12 slash commands</text>
+<rect x="300" y="120" width="860" height="500" rx="14" fill="none" stroke="#2e2a24" stroke-width="1.5" stroke-dasharray="2 6"/>
+<text x="318" y="146" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#948d80" text-anchor="start">k3s v1.34 · single node</text>
+<rect x="330" y="160" width="250" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="344" y="186" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Traefik ingress</text>
+<text x="344" y="207" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">sub-path routing + middlewares</text>
+<rect x="330" y="300" width="250" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="344" y="326" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Argo CD</text>
+<text x="344" y="347" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">App-of-Apps, reconciles all</text>
+<rect x="330" y="470" width="250" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="344" y="496" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">External Secrets Operator</text>
+<text x="344" y="517" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">syncs secrets into the cluster</text>
+<rect x="640" y="160" width="230" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="654" y="186" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Grafana</text>
+<text x="654" y="207" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">3 dashboards</text>
+<rect x="900" y="160" width="230" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="914" y="186" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">PaperMC server</text>
+<text x="914" y="207" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">JMX metrics · RCON</text>
+<rect x="640" y="300" width="230" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="654" y="326" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Prometheus</text>
+<text x="654" y="347" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">+ AlertManager</text>
+<rect x="900" y="300" width="230" height="62" rx="9" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="914" y="326" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Loki + Promtail</text>
+<text x="914" y="347" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">logs, 7-day retention</text>
+<rect x="640" y="470" width="230" height="62" rx="9" fill="#1c1915" stroke="#e0a526" stroke-width="2"/>
+<text x="654" y="496" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Incident responder</text>
+<text x="654" y="517" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">PromQL + LogQL diagnostics</text>
+<rect x="900" y="470" width="230" height="62" rx="9" fill="#1c1915" stroke="#e0a526" stroke-width="2"/>
+<text x="914" y="496" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Ollama · MiniCPM5-2B</text>
+<text x="914" y="517" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#b3ac9f" text-anchor="start">local LLM, root-cause summary</text>
+<path d="M260 171H322" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="291" y="163" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="middle">HTTPS</text>
+<path d="M580 191H632" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M260 331H322" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="291" y="323" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="middle">git pull</text>
+<path d="M260 501H322" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M1015 222V292" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1025" y="262" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="start">logs</text>
+<path d="M900 205C860 240 820 260 790 294" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="842" y="246" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="start">metrics</text>
+<path d="M755 300V230" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="765" y="268" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="start">query</text>
+<path d="M705 362V462" fill="none" stroke="#e0a526" stroke-width="2" marker-end="url(#arrow-a)"/>
+<text x="715" y="418" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="start">webhook</text>
+<path d="M870 501H892" fill="none" stroke="#e0a526" stroke-width="2" marker-end="url(#arrow-a)"/>
+<path d="M805 470V370" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="815" y="418" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="start">PromQL</text>
+<path d="M870 478C905 450 930 410 960 370" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="925" y="440" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="start">LogQL</text>
+<path d="M755 532V681H932" fill="none" stroke="#e0a526" stroke-width="2" marker-end="url(#arrow-a)"/>
+<text x="765" y="670" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="start">enriched alert</text>
+<path d="M640 345H612V700H932" fill="none" stroke="#948d80" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="600" y="600" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="end">raw alert (also)</text>
+<text x="48" y="770" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#948d80" text-anchor="start">Source: evince55/minecraft-monitoring README.md and manifests/ (commit 2c3adf9). Cloudflare hop: this site's homelab case study.</text>
+</svg>
