@@ -429,6 +429,9 @@ pre {
 
 /* ---------- command palette (Ctrl+K) ---------- */
 .palette[hidden] { display: none; }
+/* .pulse sets display:inline-block, which outranks the browser's [hidden] rule —
+   without this the "live" dot stays lit after home-live.js drops a stale claim. */
+.pulse[hidden] { display: none; }
 .palette {
   position: fixed;
   inset: 0;

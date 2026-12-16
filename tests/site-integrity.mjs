@@ -54,6 +54,25 @@ describe('site integrity', () => {
     }
   });
 
+  it('a live-badge can actually be hidden when the feed is stale', () => {
+    // home-live.js drops the "live" claim by setting `hidden` on [data-live-badge].
+    // But `.pulse { display: inline-block }` outranks the browser's built-in
+    // [hidden] { display: none }, so the green dot kept showing beside readings
+    // that were months old. Every class a badge uses needs its own [hidden] rule.
+    const css = read('css/base.css');
+    const classes = new Set();
+    for (const page of PAGES) {
+      for (const m of read(page).matchAll(/<[^>]*data-live-badge[^>]*>/g)) {
+        const cls = m[0].match(/class="([^"]+)"/)?.[1];
+        if (cls) cls.split(/\s+/).forEach((c) => classes.add(c));
+      }
+    }
+    assert.ok(classes.size > 0, 'expected at least one live badge on the site');
+    for (const c of classes) {
+      assert.match(css, new RegExp(`\\.${c}\\[hidden\\]\\s*\\{[^}]*display:\\s*none`), `.${c}[hidden] needs display:none in base.css`);
+    }
+  });
+
   it('every indexable page has a social preview card', () => {
     // A portfolio link gets pasted into LinkedIn, Slack and email. Without
     // og:image those unfurl as a bare grey box, which is the first impression
@@ -99,9 +118,9 @@ describe('site integrity', () => {
     }
   });
 
-  it('service worker cache is v24 and every precached asset exists on disk', () => {
+  it('service worker cache is v25 and every precached asset exists on disk', () => {
     const sw = read('service-worker.js');
-    assert.ok(sw.includes("'career-portal-v24'"), 'cache name must be career-portal-v24');
+    assert.ok(sw.includes("'career-portal-v25'"), 'cache name must be career-portal-v24');
     const listMatch = sw.match(/ASSETS_TO_CACHE = \[([\s\S]*?)\]/);
     assert.ok(listMatch, 'ASSETS_TO_CACHE not found');
     const assets = [...listMatch[1].matchAll(/'(\/[^']*)'/g)].map((m) => m[1]).filter((a) => a !== '/');
