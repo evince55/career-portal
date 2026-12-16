@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="plateau-t plateau-d">
+<title id="plateau-t">Data-scale curve: tool-call accuracy plateaus between 460 and 10,000 training examples</title>
+<desc id="plateau-d">Line chart, accuracy on the 61-task wide held-out set against training-set size (log scale) at fixed compute of 400 iterations. Greedy: N=460 0.853, N=1000 0.853, N=2500 0.885, N=5000 0.836, N=10000 0.836. Sampled at the model card point (mean of 3 runs): N=460 0.831, N=1000 0.858, N=2500 0.853, N=5000 0.803, N=10000 0.814. Pre-registered rule: plateau if the gain over N=460 is under 0.05; best gain 0.033, verdict PLATEAU. An epoch-matched arm (2,500 examples, 2,175 iters) scored 0.820. Source: evince55/aria-llmops evals/results/s10/data_curve.json and docs/research/2026-07-27-data-curve-results.md (commit dfd3e63).</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#948d80"/></marker><marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a526"/></marker></defs>
+<rect width="1200" height="640" rx="18" fill="#15130f"/>
+<text x="48" y="62" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="600" fill="#efe9dd" text-anchor="start">21× more training data didn't help: the curve plateaus</text>
+<text x="48" y="94" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="400" fill="#b3ac9f" text-anchor="start">Tool-call accuracy vs. training-set size at fixed compute (400 iters) · 61-task held-out set</text>
+<line x1="110" y1="477.3333333333333" x2="860" y2="477.3333333333333" stroke="#2e2a24" stroke-width="1"/>
+<text x="98" y="482.3333333333333" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="end">0.78</text>
+<line x1="110" y1="386.66666666666686" x2="860" y2="386.66666666666686" stroke="#2e2a24" stroke-width="1"/>
+<text x="98" y="391.66666666666686" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="end">0.82</text>
+<line x1="110" y1="296.0000000000001" x2="860" y2="296.0000000000001" stroke="#2e2a24" stroke-width="1"/>
+<text x="98" y="301.0000000000001" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="end">0.86</text>
+<line x1="110" y1="205.33333333333337" x2="860" y2="205.33333333333337" stroke="#2e2a24" stroke-width="1"/>
+<text x="98" y="210.33333333333337" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="end">0.90</text>
+<text x="151.01878104963714" y="526" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">460</text>
+<text x="317.7363488845325" y="526" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">1,000</text>
+<text x="514.4602364126108" y="526" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">2,500</text>
+<text x="663.2761124719216" y="526" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">5,000</text>
+<text x="812.0919885312323" y="526" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">10,000</text>
+<text x="485" y="554" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">training examples (log scale)</text>
+<line x1="110" y1="500" x2="860" y2="500" stroke="#948d80" stroke-width="1"/>
+<line x1="110" y1="199.66666666666657" x2="860" y2="199.66666666666657" stroke="#b3ac9f" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="118" y="189.66666666666657" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#b3ac9f" text-anchor="start">needed to count as "more data helps": ≥ 0.903 (N=460 + 0.05)</text>
+<polyline points="151.01878104963714,362.56444444444475 317.7363488845325,300.60888888888894 514.4602364126108,313 663.2761124719216,424.52000000000004 812.0919885312323,399.737777777778" fill="none" stroke="#338ced" stroke-width="2"/>
+<line x1="151.01878104963714" y1="387.34666666666675" x2="151.01878104963714" y2="350.1733333333335" stroke="#338ced" stroke-width="2"/>
+<rect x="146.01878104963714" y="357.56444444444475" width="10" height="10" fill="#338ced" stroke="#15130f" stroke-width="2"/>
+<line x1="317.7363488845325" y1="313" x2="317.7363488845325" y2="275.8266666666667" stroke="#338ced" stroke-width="2"/>
+<rect x="312.7363488845325" y="295.60888888888894" width="10" height="10" fill="#338ced" stroke="#15130f" stroke-width="2"/>
+<line x1="514.4602364126108" y1="350.1733333333335" x2="514.4602364126108" y2="275.8266666666667" stroke="#338ced" stroke-width="2"/>
+<rect x="509.4602364126108" y="308" width="10" height="10" fill="#338ced" stroke="#15130f" stroke-width="2"/>
+<rect x="658.2761124719216" y="419.52000000000004" width="10" height="10" fill="#338ced" stroke="#15130f" stroke-width="2"/>
+<line x1="812.0919885312323" y1="461.69333333333327" x2="812.0919885312323" y2="350.1733333333335" stroke="#338ced" stroke-width="2"/>
+<rect x="807.0919885312323" y="394.737777777778" width="10" height="10" fill="#338ced" stroke="#15130f" stroke-width="2"/>
+<polyline points="151.01878104963714,313 317.7363488845325,313 514.4602364126108,238.8800000000001 663.2761124719216,350.1733333333335 812.0919885312323,350.1733333333335" fill="none" stroke="#e76624" stroke-width="2"/>
+<circle cx="151.01878104963714" cy="313" r="5.5" fill="#e76624" stroke="#15130f" stroke-width="2"/>
+<circle cx="317.7363488845325" cy="313" r="5.5" fill="#e76624" stroke="#15130f" stroke-width="2"/>
+<circle cx="514.4602364126108" cy="238.8800000000001" r="5.5" fill="#e76624" stroke="#15130f" stroke-width="2"/>
+<circle cx="663.2761124719216" cy="350.1733333333335" r="5.5" fill="#e76624" stroke="#15130f" stroke-width="2"/>
+<circle cx="812.0919885312323" cy="350.1733333333335" r="5.5" fill="#e76624" stroke="#15130f" stroke-width="2"/>
+<circle cx="514.4602364126108" cy="387.34666666666675" r="6" fill="none" stroke="#e76624" stroke-width="2"/>
+<line x1="506.4602364126108" y1="393.34666666666675" x2="474.4602364126108" y2="421.34666666666675" stroke="#948d80" stroke-width="1"/>
+<text x="470.4602364126108" y="427.34666666666675" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#b3ac9f" text-anchor="end">same 2,500 rows at 5.4× compute:</text>
+<text x="470.4602364126108" y="444.34666666666675" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#b3ac9f" text-anchor="end">0.820 (hollow marker)</text>
+<text x="514.4602364126108" y="224.8800000000001" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="14" font-weight="600" fill="#efe9dd" text-anchor="middle">best 0.885</text>
+<text x="153.01878104963714" y="299" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#b3ac9f" text-anchor="middle">0.853</text>
+<text x="826.0919885312323" y="355.1733333333335" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#efe9dd" text-anchor="start">greedy</text>
+<text x="826.0919885312323" y="413.737777777778" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#efe9dd" text-anchor="start">sampled</text>
+<text x="826.0919885312323" y="430.737777777778" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="start">mean of 3 runs,</text>
+<text x="826.0919885312323" y="445.737777777778" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#b3ac9f" text-anchor="start">bar = min–max</text>
+<text x="1010" y="190" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#948d80" text-anchor="start">VERDICT</text>
+<text x="1010" y="222" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="26" font-weight="700" fill="#e0a526" text-anchor="start">PLATEAU</text>
+<text x="1010" y="256" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">Best gain over N=460:</text>
+<text x="1010" y="278" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">0.033, under the 0.05</text>
+<text x="1010" y="300" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">rule fixed before any</text>
+<text x="1010" y="322" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">arm was trained.</text>
+<text x="1010" y="344" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start"></text>
+<text x="1010" y="366" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">More compute on the</text>
+<text x="1010" y="388" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">same data was worse,</text>
+<text x="1010" y="410" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">so it isn't starvation.</text>
+<text x="48" y="610" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#948d80" text-anchor="start">Source: evince55/aria-llmops evals/results/s10/data_curve.json and docs/research/2026-07-27-data-curve-results.md (commit dfd3e63).</text>
+</svg>

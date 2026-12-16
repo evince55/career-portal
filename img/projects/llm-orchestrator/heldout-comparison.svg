@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="heldout-t heldout-d">
+<title id="heldout-t">Held-out tool-call accuracy: tuned 3.2 GB Gemma-4-E2B 0.820 vs 9.5 GB Ornith-1.0-9B 0.623</title>
+<desc id="heldout-d">Horizontal bars of tool-call accuracy on the 61-task wide held-out set at greedy decoding, with model size alongside. Gemma-4-E2B + tool adapter, prose interface, 3.2 GB: 0.820; Ornith-1.0-9B (tool-tuned), native tools interface, 9.5 GB: 0.623; Ornith-1.0-9B (tool-tuned), prose interface, 9.5 GB: 0.574; Gemma-4-E2B base, prose interface, 3.2 GB: 0.541. The tuned model uses 34% of the memory (3.2 / 9.5 GB). Source: evince55/aria-llmops docs/REPRODUCTION.md (commit dfd3e63), section 3, Round 2 results table, "wide @ greedy" column.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#948d80"/></marker><marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a526"/></marker></defs>
+<rect width="1200" height="560" rx="18" fill="#15130f"/>
+<text x="48" y="62" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="600" fill="#efe9dd" text-anchor="start">A 3.2 GB tuned model beats a 9.5 GB tool-tuned one</text>
+<text x="48" y="94" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="400" fill="#b3ac9f" text-anchor="start">Tool-call accuracy on the 61-task held-out set (greedy decoding). Higher is better.</text>
+<text x="360" y="144" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#948d80" text-anchor="start">ACCURACY · WIDE SET, n=61</text>
+<text x="960" y="144" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#948d80" text-anchor="start">MODEL SIZE</text>
+<line x1="360" y1="156" x2="360" y2="430" stroke="#2e2a24" stroke-width="1"/>
+<text x="360" y="452" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">0</text>
+<line x1="485" y1="156" x2="485" y2="430" stroke="#2e2a24" stroke-width="1"/>
+<text x="485" y="452" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">0.25</text>
+<line x1="610" y1="156" x2="610" y2="430" stroke="#2e2a24" stroke-width="1"/>
+<text x="610" y="452" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">0.50</text>
+<line x1="735" y1="156" x2="735" y2="430" stroke="#2e2a24" stroke-width="1"/>
+<text x="735" y="452" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">0.75</text>
+<line x1="860" y1="156" x2="860" y2="430" stroke="#2e2a24" stroke-width="1"/>
+<text x="860" y="452" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">1.00</text>
+<line x1="960" y1="156" x2="960" y2="430" stroke="#2e2a24" stroke-width="1"/>
+<text x="960" y="452" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">0 GB</text>
+<line x1="1050" y1="156" x2="1050" y2="430" stroke="#2e2a24" stroke-width="1"/>
+<text x="1050" y="452" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">5 GB</text>
+<line x1="1140" y1="156" x2="1140" y2="430" stroke="#2e2a24" stroke-width="1"/>
+<text x="1140" y="452" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#948d80" text-anchor="middle">10 GB</text>
+<text x="48" y="191" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#efe9dd" text-anchor="start">Gemma-4-E2B + tool adapter</text>
+<text x="48" y="210" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#b3ac9f" text-anchor="start">prose interface</text>
+<path d="M360 176H766Q770 176 770 180V206Q770 210 766 210H360Z" fill="#e0a526"/>
+<text x="780" y="199" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="16" font-weight="700" fill="#efe9dd" text-anchor="start">0.820</text>
+<path d="M960 176H1013.6Q1017.6 176 1017.6 180V206Q1017.6 210 1013.6 210H960Z" fill="#e0a526"/>
+<text x="1025.6" y="199" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">3.2</text>
+<text x="48" y="261" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#efe9dd" text-anchor="start">Ornith-1.0-9B (tool-tuned)</text>
+<text x="48" y="280" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#b3ac9f" text-anchor="start">native tools interface</text>
+<path d="M360 246H667.5Q671.5 246 671.5 250V276Q671.5 280 667.5 280H360Z" fill="#5f5a52"/>
+<text x="681.5" y="269" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="16" font-weight="400" fill="#efe9dd" text-anchor="start">0.623</text>
+<path d="M960 246H1127Q1131 246 1131 250V276Q1131 280 1127 280H960Z" fill="#5f5a52"/>
+<text x="1139" y="269" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">9.5</text>
+<text x="48" y="331" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#efe9dd" text-anchor="start">Ornith-1.0-9B (tool-tuned)</text>
+<text x="48" y="350" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#b3ac9f" text-anchor="start">prose interface</text>
+<path d="M360 316H643Q647 316 647 320V346Q647 350 643 350H360Z" fill="#5f5a52"/>
+<text x="657" y="339" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="16" font-weight="400" fill="#efe9dd" text-anchor="start">0.574</text>
+<path d="M960 316H1127Q1131 316 1131 320V346Q1131 350 1127 350H960Z" fill="#5f5a52"/>
+<text x="1139" y="339" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">9.5</text>
+<text x="48" y="401" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#efe9dd" text-anchor="start">Gemma-4-E2B base</text>
+<text x="48" y="420" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#b3ac9f" text-anchor="start">prose interface</text>
+<path d="M360 386H626.5Q630.5 386 630.5 390V416Q630.5 420 626.5 420H360Z" fill="#5f5a52"/>
+<text x="640.5" y="409" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="16" font-weight="400" fill="#efe9dd" text-anchor="start">0.541</text>
+<path d="M960 386H1013.6Q1017.6 386 1017.6 390V416Q1017.6 420 1013.6 420H960Z" fill="#5f5a52"/>
+<text x="1025.6" y="409" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">3.2</text>
+<text x="48" y="500" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#efe9dd" text-anchor="start">0.820 vs 0.623 at 34% of the memory (3.2 GB ÷ 9.5 GB). At each model's own sampling settings: 0.820 vs 0.563.</text>
+<text x="48" y="530" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#948d80" text-anchor="start">Source: evince55/aria-llmops docs/REPRODUCTION.md (commit dfd3e63), §3 Round 2 table.</text>
+</svg>

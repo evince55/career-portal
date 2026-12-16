@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="flywheel-t flywheel-d">
+<title id="flywheel-t">The S1–S6 small-language-model conversion loop as implemented in aria-llmops</title>
+<desc id="flywheel-d">A loop of six stages: S1 collect (instrument the agent, log usage; here: 5,692 usage events), then S2 curate (anonymise, filter; here: scrub paths, IPs, emails, tokens), then S3 cluster (find recurring operations; here: evals/task_clusters.py), then S4 select (choose candidate SLMs; here: capability probe + oracle bound), then S5 fine-tune (distil from a teacher, PEFT; here: QLoRA on 4-bit via mlx_lm), then S6 iterate (re-measure, redeploy; here: pre-registered promote/reject gate), and back to S1. The loop ran twice: round 1 converted a task-difficulty classifier (a 3.2 GB tuned model matched a 5.8 GB hybrid); round 2 converted tool-call emission (3.2 GB tuned model 0.82 vs 0.62 for a 9.5 GB tool-tuned model). Source: evince55/aria-llmops docs/REPRODUCTION.md (commit dfd3e63), section 1 pipeline table and the summary.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#948d80"/></marker><marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a526"/></marker></defs>
+<rect width="1200" height="760" rx="18" fill="#15130f"/>
+<text x="48" y="62" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="600" fill="#efe9dd" text-anchor="start">The S1–S6 conversion loop, as built</text>
+<text x="48" y="94" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="400" fill="#b3ac9f" text-anchor="start">NVIDIA's SLM-agent pipeline (arXiv 2506.02153), mapped onto this repository. Run twice.</text>
+<ellipse cx="600" cy="410" rx="390" ry="235" fill="none" stroke="#2e2a24" stroke-width="2"/>
+<path d="M739.8 190.6A390 235 0 0 1 845.4 227.4" fill="none" stroke="#948d80" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M985.2 373.2A390 235 0 0 1 985.2 446.8" fill="none" stroke="#948d80" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M845.4 592.6A390 235 0 0 1 739.8 629.4" fill="none" stroke="#948d80" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M460.2 629.4A390 235 0 0 1 354.6 592.6" fill="none" stroke="#948d80" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M214.8 446.8A390 235 0 0 1 214.8 373.2" fill="none" stroke="#948d80" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M354.6 227.4A390 235 0 0 1 460.2 190.6" fill="none" stroke="#e0a526" stroke-width="2" marker-end="url(#arrow-a)"/>
+<rect x="450" y="123" width="300" height="104" rx="10" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="468" y="155" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="18" font-weight="700" fill="#e0a526" text-anchor="start">S1</text>
+<text x="510" y="155" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#efe9dd" text-anchor="start">collect</text>
+<text x="468" y="181" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">instrument the agent, log usage</text>
+<text x="468" y="207" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#efe9dd" text-anchor="start">5,692 usage events</text>
+<rect x="787.7499074759311" y="240.5" width="300" height="104" rx="10" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="805.7499074759311" y="272.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="18" font-weight="700" fill="#e0a526" text-anchor="start">S2</text>
+<text x="847.7499074759311" y="272.5" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#efe9dd" text-anchor="start">curate</text>
+<text x="805.7499074759311" y="298.5" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">anonymise, filter</text>
+<text x="805.7499074759311" y="324.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#efe9dd" text-anchor="start">scrub paths, IPs, emails, tokens</text>
+<rect x="787.7499074759311" y="475.5" width="300" height="104" rx="10" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="805.7499074759311" y="507.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="18" font-weight="700" fill="#e0a526" text-anchor="start">S3</text>
+<text x="847.7499074759311" y="507.5" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#efe9dd" text-anchor="start">cluster</text>
+<text x="805.7499074759311" y="533.5" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">find recurring operations</text>
+<text x="805.7499074759311" y="559.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#efe9dd" text-anchor="start">evals/task_clusters.py</text>
+<rect x="450" y="593" width="300" height="104" rx="10" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="468" y="625" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="18" font-weight="700" fill="#e0a526" text-anchor="start">S4</text>
+<text x="510" y="625" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#efe9dd" text-anchor="start">select</text>
+<text x="468" y="651" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">choose candidate SLMs</text>
+<text x="468" y="677" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#efe9dd" text-anchor="start">capability probe + oracle bound</text>
+<rect x="112.25009252406892" y="475.5" width="300" height="104" rx="10" fill="#1c1915" stroke="#2e2a24" stroke-width="1.5"/>
+<text x="130.25009252406892" y="507.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="18" font-weight="700" fill="#e0a526" text-anchor="start">S5</text>
+<text x="172.25009252406892" y="507.5" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#efe9dd" text-anchor="start">fine-tune</text>
+<text x="130.25009252406892" y="533.5" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">distil from a teacher, PEFT</text>
+<text x="130.25009252406892" y="559.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#efe9dd" text-anchor="start">QLoRA on 4-bit via mlx_lm</text>
+<rect x="112.25009252406898" y="240.5" width="300" height="104" rx="10" fill="#1c1915" stroke="#e0a526" stroke-width="2"/>
+<text x="130.25009252406898" y="272.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="18" font-weight="700" fill="#e0a526" text-anchor="start">S6</text>
+<text x="172.25009252406898" y="272.5" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#efe9dd" text-anchor="start">iterate</text>
+<text x="130.25009252406898" y="298.5" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="start">re-measure, redeploy</text>
+<text x="130.25009252406898" y="324.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="13" font-weight="400" fill="#efe9dd" text-anchor="start">pre-registered promote/reject gate</text>
+<text x="600" y="376" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#efe9dd" text-anchor="middle">Round 1: task-difficulty classifier</text>
+<text x="600" y="398" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="middle">3.2 GB tuned model matched a 5.8 GB hybrid</text>
+<text x="600" y="432" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#efe9dd" text-anchor="middle">Round 2: tool-call emission</text>
+<text x="600" y="454" font-family="'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="400" fill="#b3ac9f" text-anchor="middle">3.2 GB tuned model: 0.82 vs 0.62 for a 9.5 GB one</text>
+<text x="48" y="734" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', monospace" font-size="12" font-weight="400" fill="#948d80" text-anchor="start">Source: evince55/aria-llmops docs/REPRODUCTION.md (commit dfd3e63), §1 pipeline table and summary.</text>
+</svg>
