@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aria EQ playground · Eugene Vincent</title>
+  <meta name="description" content="Aria's 10-band EQ rebuilt with the Web Audio API: the same bands, gain range and presets as the iOS app, on a generated test signal.">
+  <link rel="canonical" href="https://chai-homelab.com/demos/eq/">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" type="image/svg+xml" href="../../icons/icon.svg">
+  <link rel="preload" href="../../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="eq.css">
+  <script>
+    // ?embed hides the page chrome so the demo can sit in an <iframe> on a case study.
+    if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
+  </script>
+</head>
+<body>
+  <a class="skip" href="#eq">Skip to the equalizer</a>
+  <header class="top">
+    <a class="back" href="/projects/aria">&larr; Aria case study</a>
+  </header>
+
+  <main id="eq" class="eq">
+    <div class="eq__head">
+      <p class="kicker">Live demo · Web Audio</p>
+      <h1>Aria&rsquo;s 10-band EQ, in your browser</h1>
+      <p class="lede">The same ten bands (32&nbsp;Hz to 16&nbsp;kHz), &plusmn;12&nbsp;dB range and eight presets as the
+        <a href="https://github.com/evince55/Aria">Aria</a> iPhone app, rebuilt on the Web Audio API.
+        Every sound is generated in your browser; there are no audio files.</p>
+    </div>
+
+    <section class="panel transport" aria-label="Playback">
+      <fieldset class="signals">
+        <legend>Test signal</legend>
+        <div class="seg" id="signals"></div>
+      </fieldset>
+      <button type="button" class="btn btn--play" id="play" aria-pressed="false">
+        <span class="btn__icon" aria-hidden="true"></span><span class="btn__label">Play</span>
+      </button>
+      <label class="switch">
+        <input type="checkbox" id="enabled" checked>
+        <span class="switch__track" aria-hidden="true"></span>
+        <span>EQ on</span>
+      </label>
+      <label class="switch" title="Lower the output by the curve's biggest boost so it can't clip, as Aria's preamp does">
+        <input type="checkbox" id="preamp" checked>
+        <span class="switch__track" aria-hidden="true"></span>
+        <span>Auto preamp</span>
+      </label>
+      <label class="volume">
+        <span>Volume</span>
+        <input type="range" id="volume" min="0" max="100" value="35" aria-valuetext="35%">
+      </label>
+    </section>
+
+    <section class="panel graph" aria-label="Frequency response">
+      <canvas id="curve" role="img" aria-label="Frequency response: flat." width="960" height="360"></canvas>
+      <p class="graph__hint">Drag a dot to move a band (left/right = frequency, up/down = gain). Every control below works from the keyboard.</p>
+      <p class="readout" id="readout" aria-hidden="true"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="presets-h">
+      <h2 class="panel__title" id="presets-h">Presets <span class="muted">(from Aria&rsquo;s source)</span></h2>
+      <div class="presets" id="presets" role="group" aria-labelledby="presets-h"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="bands-h">
+      <div class="panel__row">
+        <h2 class="panel__title" id="bands-h">Bands</h2>
+        <button type="button" class="btn btn--ghost" id="reset">Reset</button>
+      </div>
+      <div class="faders" id="faders"></div>
+    </section>
+
+    <section class="panel band" aria-labelledby="band-h">
+      <h2 class="panel__title" id="band-h">Selected band: <span id="band-name">1k</span></h2>
+      <p class="muted band__note">Aria&rsquo;s graphic EQ uses bells 0.5 octave wide (Q&nbsp;&asymp;&nbsp;2.87) at fixed centres.
+        Its AutoEQ mode makes each band fully parametric, which is what these controls do.</p>
+      <div class="band__grid">
+        <label>Type
+          <select id="b-type">
+            <option value="peaking">Bell (peak)</option>
+            <option value="lowshelf">Low shelf</option>
+            <option value="highshelf">High shelf</option>
+          </select>
+        </label>
+        <label>Frequency <output id="b-freq-out"></output>
+          <input type="range" id="b-freq" min="0" max="1000" step="1">
+        </label>
+        <label>Gain <output id="b-gain-out"></output>
+          <input type="range" id="b-gain" min="-12" max="12" step="0.5">
+        </label>
+        <label>Q <output id="b-q-out"></output>
+          <input type="range" id="b-q" min="0" max="1000" step="1">
+        </label>
+      </div>
+    </section>
+
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+
+    <footer class="source">
+      <p>Mirrors Aria&rsquo;s code: bands from <code>Managers/PlayerManager.swift</code>, gain range from
+        <code>Managers/EQController.swift</code>, presets from <code>Views/Player/EqualizerView.swift</code>, and the
+        0.5-octave graphic bandwidth and Q conversion from <code>Services/AudioEQ.swift</code> and
+        <code>Models/ParametricEQPreset.swift</code>. On iOS the filters run in Apple&rsquo;s N-Band EQ audio unit;
+        here they are Web Audio biquads, so curves match closely but not sample for sample.</p>
+      <p class="noscript" id="noaudio" hidden>This browser has no Web Audio support, so the curve is shown but nothing will play.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="eq.js"></script>
+</body>
+</html>
