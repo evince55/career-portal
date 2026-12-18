@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup A · Datasheet — Eugene Vincent</title>
+<style>
+/* Direction A — "Datasheet".
+   The site reads like an engineering datasheet: every claim sits in a table
+   with the method that produced it. Light, cool, exact. One signal red, used
+   only on measured values; one green, used only for live status. */
+@font-face { font-family: "Grotesk"; src: url("../../fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Mono"; src: url("../../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 700; }
+:root {
+  --paper: #f3f4f6; --sheet: #ffffff; --ink: #101317; --ink-2: #4b535d; --ink-3: #79818b;
+  --rule: #d6dadf; --rule-2: #e7eaed;
+  --signal: #c8102e;   /* measured values only */
+  --live: #11804f;     /* live status only */
+  --sans: "Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Mono", ui-monospace, "SF Mono", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+/* nav: a document header, not an app bar */
+.nav { border-bottom: 1px solid var(--rule); background: var(--sheet); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.brand { font: 600 14px var(--mono); letter-spacing: .02em; text-decoration: none; }
+.brand span { color: var(--ink-3); font-weight: 400; }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.nav a { text-decoration: none; color: var(--ink-2); }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
+.nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--ink); padding-bottom: 17px; }
+
+/* live telemetry tape — the only moving part on the page */
+.tape { background: var(--ink); color: #e9ecef; font: 12.5px var(--mono); }
+.tape .wrap { display: flex; gap: 28px; align-items: center; height: 34px; overflow: hidden; white-space: nowrap; }
+.tape b { color: #fff; font-weight: 600; }
+.tape .dot { width: 7px; height: 7px; border-radius: 50%; background: #2fd47f; display: inline-block; margin-right: 8px; box-shadow: 0 0 0 3px rgba(47,212,127,.18); }
+.tape .muted { color: #8d96a0; }
+
+/* hero: name + a spec block, like the header of a datasheet */
+.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--rule); }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: end; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 18px; }
+h1 { font: 600 clamp(48px, 7vw, 88px)/0.95 var(--sans); letter-spacing: -0.035em; margin: 0 0 22px; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--ink-2); margin: 0 0 28px; max-width: 30em; }
+.lede b { color: var(--ink); font-weight: 600; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: 500 14px var(--sans); padding: 11px 18px; border: 1px solid var(--ink); border-radius: 2px; text-decoration: none; }
+.btn--fill { background: var(--ink); color: #fff; }
+.spec { border: 1px solid var(--rule); background: var(--sheet); font-size: 14px; }
+.spec caption { text-align: left; font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 12px 16px 6px; background: #fafbfc; border-bottom: 1px solid var(--rule-2); }
+.spec table { width: 100%; border-collapse: collapse; }
+.spec th, .spec td { text-align: left; padding: 11px 16px; border-top: 1px solid var(--rule-2); vertical-align: top; }
+.spec tr:first-child th, .spec tr:first-child td { border-top: 0; }
+.spec th { width: 38%; font: 500 12.5px var(--mono); color: var(--ink-3); }
+
+/* section heading: a rule + label */
+.sec { padding: 64px 0; }
+.sec__head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 28px; }
+.sec__head h2 { font: 600 22px var(--sans); letter-spacing: -0.01em; margin: 0; }
+.sec__head span { font: 12.5px var(--mono); color: var(--ink-3); }
+
+/* project sheets — the signature */
+.sheet { background: var(--sheet); border: 1px solid var(--rule); margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1.15fr; }
+.sheet__about { padding: 28px 30px; border-right: 1px solid var(--rule); }
+.sheet__kind { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.sheet h3 { font: 600 26px/1.15 var(--sans); letter-spacing: -0.02em; margin: 0 0 12px; }
+.sheet p { margin: 0 0 18px; color: var(--ink-2); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+.tags li { font: 12px var(--mono); border: 1px solid var(--rule); padding: 3px 8px; border-radius: 2px; color: var(--ink-2); }
+.more { font: 500 14px var(--sans); text-decoration: none; border-bottom: 1px solid var(--ink); }
+.results { width: 100%; border-collapse: collapse; font-size: 14px; }
+/* fixed columns so Value lines up across every sheet, like one continuous datasheet */
+.results { table-layout: fixed; }
+.results th:nth-child(1) { width: 34%; } .results th:nth-child(2) { width: 24%; } .results th:nth-child(3) { width: 42%; }
+.results th { text-align: left; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 14px 20px 10px; border-bottom: 1px solid var(--rule); background: #fafbfc; }
+.results td { padding: 13px 20px; border-bottom: 1px solid var(--rule-2); vertical-align: top; }
+.results tr:last-child td { border-bottom: 0; }
+.results .v { font: 600 22px/1 var(--mono); color: var(--signal); white-space: nowrap; }
+.results .v small { font: 400 12px var(--mono); color: var(--ink-3); }
+.results .v.live { color: var(--live); }
+.results .m { color: var(--ink-3); font: 12.5px/1.45 var(--mono); }
+
+/* background as a plain two-column list */
+.bg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--rule); background: var(--sheet); }
+.bg div { padding: 22px 24px; border-left: 1px solid var(--rule); }
+.bg div:first-child { border-left: 0; }
+.bg h4 { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.bg p { margin: 0; font-size: 15px; }
+.bg p b { font-weight: 600; }
+
+.foot { border-top: 1px solid var(--rule); padding: 28px 0 48px; font: 12.5px var(--mono); color: var(--ink-3); }
+
+.label { position: fixed; right: 16px; bottom: 16px; font: 600 12px var(--mono); background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 2px; }
+@media (max-width: 820px) {
+  .hero .wrap, .sheet, .bg { grid-template-columns: 1fr; }
+  .sheet__about { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .bg div { border-left: 0; border-top: 1px solid var(--rule); } .bg div:first-child { border-top: 0; }
+  .nav ul { gap: 16px; } .brand span { display: none; } .tape .wrap { gap: 18px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Primary"><div class="wrap">
+  <a class="brand" href="#">eugene.vincent <span>/ chai-homelab</span></a>
+  <ul><li><a href="#" aria-current="page">Work</a></li><li><a href="#">Resume</a></li><li><a href="#">Live dashboard</a></li><li><a href="#">Contact</a></li></ul>
+</div></nav>
+
+<div class="tape" role="status" aria-label="Live homelab telemetry"><div class="wrap">
+  <span><span class="dot"></span>k3s homelab · <b>live</b></span>
+  <span>uptime <b>95.2%</b> <span class="muted">7d</span></span>
+  <span>tick rate <b>20</b><span class="muted">/20 TPS</span></span>
+  <span>heap <b>1,163</b><span class="muted"> / 3,072 MB</span></span>
+  <span>targets <b>2/2</b> healthy</span>
+  <span class="muted">updated 4m ago</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Software engineer · infrastructure &amp; applied AI</p>
+    <h1>Eugene Vincent</h1>
+    <p class="lede">I build systems end to end and <b>measure them before I make claims about them</b> — a reproduction of NVIDIA’s small-model research, an open-source iOS player, and a Kubernetes homelab I run like production.</p>
+    <div class="btns"><a class="btn btn--fill" href="#">See the work</a><a class="btn" href="#">Resume</a></div>
+  </div>
+  <div class="spec">
+    <table>
+      <caption>Spec</caption>
+      <tr><th>Seeking</th><td>Summer 2027 SWE internship</td></tr>
+      <tr><th>Education</th><td>B.S. CS, UIC · May 2028<br>Chancellor’s Fellows Scholar</td></tr>
+      <tr><th>Location</th><td>Chicago, IL</td></tr>
+      <tr><th>Languages</th><td>Python, Swift, C++, TypeScript</td></tr>
+      <tr><th>Certified</th><td>AZ-900 Azure Fundamentals</td></tr>
+    </table>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="sec" aria-labelledby="w">
+    <div class="sec__head"><h2 id="w">Selected work</h2><span>each result shows how it was measured</span></div>
+
+    <article class="sheet">
+      <div class="sheet__about">
+        <p class="sheet__kind">Applied AI · Python</p>
+        <h3>LLMOps &amp; SLM Reproduction</h3>
+        <p>A reduced-scale reproduction of NVIDIA’s small-language-model conversion pipeline, run twice on my own agent telemetry, with every verdict fixed before the run.</p>
+        <ul class="tags"><li>Python stdlib</li><li>QLoRA</li><li>llama.cpp</li><li>pytest</li></ul>
+        <a class="more" href="#">Read the reproduction →</a>
+      </div>
+      <table class="results">
+        <tr><th>Result</th><th>Value</th><th>How measured</th></tr>
+        <tr><td>Tuned 3.2 GB vs 9.5 GB model</td><td class="v">0.82 <small>vs 0.62</small></td><td class="m">61-task held-out set, deterministic check</td></tr>
+        <tr><td>Memory used</td><td class="v">34<small>%</small></td><td class="m">resident size, same hardware</td></tr>
+        <tr><td>Data plateau</td><td class="v">~2,500</td><td class="m">460→10k example curve, pre-registered</td></tr>
+        <tr><td>Tests</td><td class="v">731</td><td class="m">pytest, CI on every PR</td></tr>
+      </table>
+    </article>
+
+    <article class="sheet">
+      <div class="sheet__about">
+        <p class="sheet__kind">iOS · Swift · open source</p>
+        <h3>Aria</h3>
+        <p>A free iPhone music player for music you own: a real-time 10-band parametric EQ with AutoEQ, and plain-language library search. Zero third-party dependencies.</p>
+        <ul class="tags"><li>SwiftUI</li><li>AVFoundation</li><li>FastAPI</li><li>sqlite-vec</li></ul>
+        <a class="more" href="#">Watch the 2-min demo →</a>
+      </div>
+      <table class="results">
+        <tr><th>Result</th><th>Value</th><th>How measured</th></tr>
+        <tr><td>iOS tests</td><td class="v">475</td><td class="m">XCTest, iOS 26.5 simulator</td></tr>
+        <tr><td>Backend tests</td><td class="v">121</td><td class="m">pytest</td></tr>
+        <tr><td>Third-party deps</td><td class="v">0</td><td class="m">no SPM / CocoaPods</td></tr>
+        <tr><td>Merged pull requests</td><td class="v">85<small>+</small></td><td class="m">GitHub, six months</td></tr>
+      </table>
+    </article>
+
+    <article class="sheet">
+      <div class="sheet__about">
+        <p class="sheet__kind">Kubernetes · observability</p>
+        <h3>Homelab Platform</h3>
+        <p>One k3s node run like production: Argo CD GitOps, Prometheus/Grafana/Loki, and an AI incident responder that pages Discord before my users notice.</p>
+        <ul class="tags"><li>k3s</li><li>Argo CD</li><li>Prometheus</li><li>Loki</li></ul>
+        <a class="more" href="#">Open the live dashboard →</a>
+      </div>
+      <table class="results">
+        <tr><th>Result</th><th>Value</th><th>How measured</th></tr>
+        <tr><td>Uptime</td><td class="v live">95.2<small>%</small></td><td class="m">live · Prometheus up[7d]</td></tr>
+        <tr><td>Alert rules</td><td class="v">14</td><td class="m">10 metric + 4 Loki, in Git</td></tr>
+        <tr><td>ChatOps commands</td><td class="v">12</td><td class="m">Discord over RCON</td></tr>
+        <tr><td>Cloud spend</td><td class="v">$0</td><td class="m">self-hosted, free tiers</td></tr>
+      </table>
+    </article>
+  </section>
+
+  <section class="sec" aria-labelledby="b" style="padding-top:0">
+    <div class="sec__head"><h2 id="b">Background</h2><span>from the resume</span></div>
+    <div class="bg">
+      <div><h4>Experience</h4><p><b>Shift Productivity Tools</b> — co-founded; React/TS dashboards that cut a caterer’s weekly tracking to 30 min.</p></div>
+      <div><h4>Competition</h4><p><b>4th nationally</b>, MOS U.S. Championship (Excel); Illinois champion, 1000/1000.</p></div>
+      <div><h4>Stack</h4><p>Kubernetes, Argo CD, Prometheus · FastAPI, React · llama.cpp, QLoRA, RAG</p></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">github.com/evince55 · linkedin.com/in/eugenevincent · built by hand, no framework</div></footer>
+<div class="label">Mockup A · Datasheet</div>
+</body>
+</html>

@@ -97,10 +97,21 @@ describe('initHomeLive', () => {
 describe('index.html static content', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-  it('renders a skills section with grouped skill lists', () => {
-    assert.ok(/aria-labelledby="skills-title"/.test(html), 'skills section missing');
-    const groups = [...html.matchAll(/class="skills__group"/g)].length;
-    assert.ok(groups >= 3, `expected >=3 skill groups, found ${groups}`);
+  it('leads with the real screenshots, each with alt text', () => {
+    // v4: the hero is a collage of real work (Grafana, the Discord bot, Aria),
+    // not a generated animation. Every image must describe itself.
+    const collage = html.match(/<figure class="h-collage"[\s\S]*?<\/figure>/)?.[0];
+    assert.ok(collage, 'hero collage missing');
+    const imgs = [...collage.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
+    assert.equal(imgs.length, 3, 'expected three screenshots in the collage');
+    for (const img of imgs) assert.match(img, /alt="[^"]{12,}"/, `screenshot without real alt text: ${img}`);
+  });
+
+  it('shows the three project cards, each linking somewhere real', () => {
+    for (const href of ['projects/llm-orchestrator.html', 'demos/eq/', 'dashboard.html']) {
+      assert.ok(html.includes(`href="${href}"`), `missing card link to ${href}`);
+    }
+    assert.equal([...html.matchAll(/<article class="h-card"/g)].length, 3, 'expected three project cards');
   });
 
   it('wires a live hook for every home stat it surfaces', () => {
@@ -121,13 +132,15 @@ describe('index.html static content', () => {
   });
 
   it('no longer ships Three.js (removed in the v3 overhaul)', () => {
-    assert.ok(!/three/i.test(html), 'index.html still references three.js');
+    // Match the library, not the word: the train map says "all three lines".
+    assert.ok(!/three(\.module|\.min)?\.js|from ['"]three['"]/i.test(html), 'index.html still references three.js');
     assert.ok(!html.includes('three-hero'), 'index.html still references three-hero');
   });
 
-  it('drives the canvas hero and respects reduced motion', () => {
-    assert.ok(/hero-cluster/.test(html), 'hero-cluster module not wired');
-    assert.ok(html.includes('prefers-reduced-motion'), 'no reduced-motion guard for the hero');
+  it('draws the year as a train map with an accessible stop list', () => {
+    // The SVG drawings are decoration; the <ol> is what screen readers get.
+    assert.ok(/<ol class="h-stops"/.test(html), 'stop list missing');
+    assert.ok(!/<svg viewBox="0 0 640 420"(?![^>]*aria-hidden="true")/.test(html), 'map drawing must be aria-hidden');
   });
 });
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'career-portal-v25';
+const CACHE_NAME = 'career-portal-v27';
 
 // Precache: every page + the design system + module JS + fonts + live-data config.
 // Kept in sync with files on disk by tests/site-integrity.mjs.
@@ -37,7 +37,6 @@ const ASSETS_TO_CACHE = [
   '/js/motion.js',
   '/js/home-live.js',
   '/js/stats-source.js',
-  '/js/hero-cluster.js',
   '/js/projects-filter.js',
   '/js/dashboard.js',
   '/js/contact.js',
@@ -46,6 +45,9 @@ const ASSETS_TO_CACHE = [
   '/js/pwa.js',
   '/fonts/space-grotesk.woff2',
   '/fonts/jetbrains-mono.woff2',
+  '/fonts/bricolage-grotesque-700.woff2',
+  '/fonts/instrument-sans-400.woff2',
+  '/fonts/instrument-sans-700.woff2',
   '/config/minecraft-stats.json',
   '/sitemap.xml',
   '/icons/sprite.svg',
