@@ -4,20 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Contact — Eugene Vincent</title>
-  <meta name="description" content="Get in touch with Eugene Vincent: an interactive terminal or a plain, accessible email form. Open to Summer 2027 software engineering internships.">
+  <meta name="description" content="Get in touch with Eugene Vincent by email or the contact form. Open to Summer 2027 software engineering internships.">
   <link rel="canonical" href="https://chai-homelab.com/contact">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chai-homelab.com/contact">
   <meta property="og:title" content="Contact — Eugene Vincent">
-  <meta property="og:description" content="Get in touch with Eugene Vincent: an interactive terminal or a plain, accessible email form. Open to Summer 2027 software engineering internships.">
+  <meta property="og:description" content="Get in touch with Eugene Vincent by email or the contact form. Open to Summer 2027 software engineering internships.">
   <meta property="og:image" content="https://chai-homelab.com/og/card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact — Eugene Vincent">
-  <meta name="twitter:description" content="Get in touch with Eugene Vincent: an interactive terminal or a plain, accessible email form. Open to Summer 2027 software engineering internships.">
+  <meta name="twitter:description" content="Get in touch with Eugene Vincent by email or the contact form. Open to Summer 2027 software engineering internships.">
   <meta name="twitter:image" content="https://chai-homelab.com/og/card.jpg">
-  <meta name="theme-color" content="#07070b">
+  <meta name="theme-color" content="#1c1b19">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -93,46 +94,26 @@
 
   <header class="site-nav" data-nav>
     <nav class="container site-nav__inner" aria-label="Primary">
-      <a class="site-nav__brand" href="index.html">EV</a>
+      <a class="site-nav__brand" href="index.html">eugene vincent</a>
       <div class="site-nav__links">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="projects.html">Projects</a>
-        <a class="nav-link" href="dashboard.html">Dashboard</a>
-        <a class="nav-link" href="resume.html">Resume</a>
-        <a class="nav-link" href="contact.html" aria-current="page">Contact</a>
-        <button class="nav-link nav-cmd" data-palette-open aria-label="Open command palette (Ctrl+K)"><span class="nav-cmd__label">Search</span><kbd class="mono">Ctrl K</kbd></button>
+        <a class="nav-link" href="projects.html">work</a>
+        <a class="nav-link" href="resume.html">résumé</a>
+        <a class="nav-link" href="dashboard.html">homelab</a>
+        <a class="nav-link" href="contact.html" aria-current="page">say hi</a>
       </div>
     </nav>
   </header>
 
   <main id="main" class="container">
     <div class="contact-head">
-      <span class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-terminal"></use></svg>~/contact</span>
       <h1>Let's talk.</h1>
-      <p class="contact-head__sub">This site started life as a terminal, so — old habits. Type a command, or hit <b>“just show me the form”</b> for the plain version. Either way it reaches the same inbox.</p>
+      <p class="contact-head__sub">Internships, questions about a project, or just saying hi. Name, email and a line or two is plenty; it lands straight in my inbox.</p>
     </div>
 
     <div class="contact-stage">
-      <!-- Terminal (JS-enhanced; hidden with no JS or on small screens) -->
-      <section class="terminal" data-terminal aria-label="Interactive contact terminal">
-        <div class="terminal__bar">
-          <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="terminal__title">eugene@homelab: ~/contact</span>
-          <button class="terminal__skip" type="button" data-term-skip>just show me the form ↓</button>
-        </div>
-        <div class="terminal__body" data-term-body role="log" aria-live="polite" aria-label="Terminal output"></div>
-        <label class="terminal__inputline">
-          <span class="t-prompt" aria-hidden="true">visitor@chai-homelab:~$</span>
-          <input class="terminal__input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command (try: help)">
-        </label>
-      </section>
-
-      <!-- Email form (the accessible baseline; works with zero JS via mailto:) -->
+      <!-- Email form: posts to /api/contact with JS, falls back to mailto: without it -->
       <section class="contact-form-wrap" data-form-wrap>
-        <div class="contact-form-wrap__head">
-          <h2>Send a message</h2>
-          <p>Name, email, and a line or two — that's all.</p>
-        </div>
+<h2 class="visually-hidden">Send a message</h2>
         <form class="contact-form" data-contact-form action="mailto:eugene.vince55@gmail.com" method="post" enctype="text/plain" novalidate>
           <div class="field">
             <label class="field__label" for="cf-name">Name</label>
@@ -175,12 +156,13 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© 2026 Eugene Vincent</p>
-      <nav class="footer__links" aria-label="Profiles and contact">
-        <a href="https://github.com/evince55" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
-        <a href="mailto:eugene.vince55@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>eugene.vince55@gmail.com</a>
+      <nav class="footer__links" aria-label="Elsewhere">
+        <a href="https://github.com/evince55" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener">LinkedIn</a>
+        <a href="resume.html">Résumé</a>
+        <a href="contact.html">Email me</a>
       </nav>
+      <p>© 2026 Eugene Vincent</p>
     </div>
   </footer>
 

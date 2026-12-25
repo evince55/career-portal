@@ -56,10 +56,7 @@
     <section class="h-wrap h-hero" aria-labelledby="hero-title">
       <div class="h-hero__text">
         <p class="h-hero__where">Chicago · UIC computer science, class of 2028</p>
-        <div class="h-hero__intro">
-          <p class="h-prompt">✎ Your words: how you’d introduce yourself to someone at a career fair</p>
-          <h1 id="hero-title">Hi, I’m Eugene. I build things and then check whether they work.</h1>
-        </div>
+        <h1 id="hero-title">Hi, I’m Eugene. I build things and then check whether they work.</h1>
         <p class="h-hero__lede">I’m looking for a software engineering internship for summer 2027. Everything here is real: the screenshots come from my phone and my cluster, and the numbers from my own tests.</p>
         <div class="h-hero__ctas">
           <a class="h-btn h-btn--primary" href="resume.html">My résumé</a>
@@ -109,7 +106,7 @@
           </figure>
           <h3>Testing NVIDIA’s small-model claim</h3>
           <p class="h-card__blurb">I ran their conversion method twice on my own agent logs, writing down every rule before each run. Then I published the 25 things that broke.</p>
-          <p class="h-prompt">✎ Your words: why you wanted to test this, in one or two sentences</p>
+          <p class="h-card__why">The paper says most agent calls don’t need a frontier model. I didn’t want to take that on faith.</p>
           <a class="h-card__link" href="projects/llm-orchestrator.html">Read the reproduction →</a>
         </article>
 
@@ -124,11 +121,11 @@
               <source srcset="img/projects/aria/aria-03-eq.webp" type="image/webp">
               <img class="h-shot-2" src="img/projects/aria/aria-03-eq.jpg" width="644" height="1400" loading="lazy" alt="Aria’s 10-band equalizer with a preset applied">
             </picture>
-            <span class="h-media__badge"><i aria-hidden="true">▶</i>✎ Demo video goes here · 2 min</span>
+            <a class="h-media__badge" href="https://youtu.be/6-EzJsHOPM0" rel="noopener"><i aria-hidden="true">▶</i>Watch the demo · 2 min</a>
           </div>
           <h3>Aria, a music player</h3>
-          <p class="h-card__blurb">For music you already own: a real-time 10-band EQ, profiles for hundreds of headphones, and search in plain English. Free and open source, with 475 tests and no third-party code.</p>
-          <p class="h-prompt">✎ Your words: why you built your own player instead of using Apple Music</p>
+          <p class="h-card__blurb">For music you already own: a real-time 10-band EQ, profiles for hundreds of headphones, and search in plain English. Free and open source, with 466 tests and no third-party code.</p>
+          <p class="h-card__why">I wanted a player that handles my own files well, has a serious equalizer and doesn’t need a subscription. I also wanted to understand every line of it.</p>
           <a class="h-card__link" href="demos/eq/">Try the EQ in your browser →</a>
         </article>
 
@@ -137,15 +134,15 @@
           <div class="h-media h-media--homelab">
             <picture>
               <source srcset="img/projects/homelab/live-tiles.webp" type="image/webp">
-              <img src="img/projects/homelab/live-tiles.jpg" width="810" height="750" loading="lazy" alt="The live homelab page on chai-homelab.com: tick rate, players, tick time, JVM heap and GC time">
+              <img src="img/projects/homelab/live-tiles.jpg" width="810" height="750" loading="lazy" alt="The homelab dashboard on this site: tick rate, players, tick time, GC time and JVM heap">
             </picture>
           </div>
           <h3>A server my friends depend on</h3>
           <p class="h-card__blurb">One k3s node running our Minecraft server, watched by 14 alert rules. When something breaks, a small model on the cluster explains it in Discord before anyone messages me.</p>
           <p class="h-live"><span class="pulse" data-live-badge hidden aria-hidden="true"></span> Latest reading: <b data-live-tps>20</b> ticks/s, <b data-live-players>0 / 20</b> players, <b data-live-uptime>95.2%</b> uptime, heap <b data-live-heap>861 / 3072</b> MB<span data-live-badge hidden> · <span data-live-updated>updated every ~10 min</span></span></p>
           <p class="h-live__note" data-live-note hidden></p>
-          <p class="h-prompt">✎ Your words: the outage or 2 a.m. fix you still remember</p>
-          <a class="h-card__link" href="dashboard.html">See it live →</a>
+          <p class="h-card__why">I wanted a system with real users, where an outage is embarrassing.</p>
+          <a class="h-card__link" href="dashboard.html">See the dashboard →</a>
         </article>
       </div>
     </section>
@@ -171,20 +168,22 @@
           </g>
           <circle cx="48" cy="90" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="136" cy="90" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
-          <circle cx="201" cy="90" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
+          <circle cx="188" cy="90" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
+          <circle cx="294" cy="90" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="437" cy="90" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="147" cy="210" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
-          <circle cx="212" cy="210" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
+          <circle cx="208" cy="210" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="70" cy="330" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="110" cy="330" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="400" cy="330" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="515" cy="210" r="12.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="5"/>
           <text x="44" y="57"><tspan class="d">May 14</tspan><tspan x="44" dy="17">Aria&#8217;s first commit</tspan></text>
           <text x="132" y="117"><tspan class="d">Jun 23</tspan><tspan x="132" dy="17">Aria redesign</tspan></text>
-          <text x="197" y="57"><tspan class="d">Jul 23</tspan><tspan x="197" dy="17">AutoEQ catalog</tspan></text>
+          <text x="184" y="57"><tspan class="d">Jul 17</tspan><tspan x="184" dy="17">first pre-release, v0.9</tspan></text>
+          <text x="290" y="117"><tspan class="d">Sep 3</tspan><tspan x="290" dy="17">App Store kit written</tspan></text>
           <text x="433" y="57"><tspan class="d">Nov 8</tspan><tspan x="433" dy="17">Docker self-hosting</tspan></text>
           <text x="143" y="177"><tspan class="d">Jun 28</tspan><tspan x="143" dy="17">reproduction started</tspan></text>
-          <text x="208" y="237"><tspan class="d">Jul 28</tspan><tspan x="208" dy="17">write-up: 25 findings</tspan></text>
+          <text x="204" y="237"><tspan class="d">Jul 26</tspan><tspan x="204" dy="17">3.2 GB model beats a 9.5 GB one</tspan></text>
           <text x="66" y="297"><tspan class="d">May 24</tspan><tspan x="66" dy="17">homelab cluster up</tspan></text>
           <text x="106" y="357"><tspan class="d">Jun 11</tspan><tspan x="106" dy="17">live stats on this site</tspan></text>
           <text x="396" y="357"><tspan class="d">Oct 22</tspan><tspan x="396" dy="17">AI incident responder</tspan></text>
@@ -201,11 +200,11 @@
       </div>
 
       <div class="h-map-v">
-          <svg viewBox="0 0 92 564" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 92 620" aria-hidden="true" focusable="false">
           <g fill="none" stroke-width="6" stroke-linecap="round">
-          <path d="M22 31V529" stroke="var(--h-pink)"/>
-          <path d="M70 87V529" stroke="var(--h-red)"/>
-          <path d="M46 255V529" stroke="var(--h-blue)"/>
+          <path d="M22 31V585" stroke="var(--h-pink)"/>
+          <path d="M70 87V585" stroke="var(--h-red)"/>
+          <path d="M46 255V585" stroke="var(--h-blue)"/>
           </g>
           <circle cx="22" cy="28" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="70" cy="84" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
@@ -214,9 +213,10 @@
           <circle cx="46" cy="252" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="22" cy="308" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
           <circle cx="46" cy="364" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
-          <circle cx="70" cy="420" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
-          <circle cx="22" cy="476" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
-          <rect x="8.5" y="520.5" width="75" height="23" rx="11.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="5"/>
+          <circle cx="22" cy="420" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
+          <circle cx="70" cy="476" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
+          <circle cx="22" cy="532" r="6.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="3"/>
+          <rect x="8.5" y="576.5" width="75" height="23" rx="11.5" fill="var(--h-bg)" stroke="var(--h-text)" stroke-width="5"/>
           </svg>
         <ol class="h-stops" aria-label="2026, stop by stop">
           <li style="--line: var(--h-pink)"><b>May 14</b><span>Aria’s first commit</span></li>
@@ -224,8 +224,9 @@
           <li style="--line: var(--h-red)"><b>Jun 11</b><span>live stats on this site</span></li>
           <li style="--line: var(--h-pink)"><b>Jun 23</b><span>Aria redesign</span></li>
           <li style="--line: var(--h-blue)"><b>Jun 28</b><span>reproduction started</span></li>
-          <li style="--line: var(--h-pink)"><b>Jul 23</b><span>AutoEQ catalog</span></li>
-          <li style="--line: var(--h-blue)"><b>Jul 28</b><span>write-up: 25 findings</span></li>
+          <li style="--line: var(--h-pink)"><b>Jul 17</b><span>Aria’s first pre-release, v0.9</span></li>
+          <li style="--line: var(--h-blue)"><b>Jul 26</b><span>3.2 GB model beats a 9.5 GB one</span></li>
+          <li style="--line: var(--h-pink)"><b>Sep 3</b><span>App Store kit written</span></li>
           <li style="--line: var(--h-red)"><b>Oct 22</b><span>AI incident responder</span></li>
           <li style="--line: var(--h-pink)"><b>Nov 8</b><span>Docker self-hosting</span></li>
           <li class="h-stops__now"><b>Now, Dec 2026</b><span>all three still running</span></li>
@@ -236,12 +237,11 @@
     <!-- 4 · Earlier stops -->
     <div class="h-wrap">
       <section class="h-about" aria-labelledby="bg">
-        <h2 id="bg">Earlier stops, and the rest of me</h2>
+        <h2 id="bg">Earlier stops</h2>
         <div class="h-facts">
           <p><b>2023 · A startup.</b> Shift Productivity Tools, with friends. My React dashboards took a caterer’s weekly scheduling from hours to thirty minutes.</p>
           <p><b>Fourth in the US at Excel.</b> The Microsoft Office Specialist championship, after winning Illinois with a perfect 1000.</p>
           <p><b>Now · UIC.</b> Chancellor’s Fellows Scholar, AZ-900 certified. Python, Swift, C++ and TypeScript.</p>
-          <p class="h-prompt">✎ Your words: something outside code (what’s on repeat, the friends on the server, your Chicago)</p>
         </div>
       </section>
     </div>
@@ -255,7 +255,7 @@
         <a href="resume.html">Résumé</a>
         <a href="contact.html">Email me</a>
       </nav>
-      <p class="h-prompt">✎ Your words: a one-line sign-off</p>
+      <p>© 2026 Eugene Vincent</p>
     </footer>
   </div>
 

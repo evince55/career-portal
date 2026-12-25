@@ -15,16 +15,17 @@
   <meta name="twitter:title" content="Career Portal — Case Study · Eugene Vincent">
   <meta name="twitter:description" content="This site: a zero-build vanilla-JS PWA with a token-based design system, a Ctrl+K command palette, live homelab metrics, and Cloudflare Pages hosting.">
   <meta name="twitter:image" content="https://chai-homelab.com/og/card.jpg">
-  <meta name="theme-color" content="#07070b">
+  <meta name="theme-color" content="#1c1b19">
   <link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
-  <link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/pages/case-study.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-page="projects">
+<body data-page="projects" style="--proj: var(--accent)">
   <svg class="icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path>
   <path d="M7 17 17 7"></path></symbol><symbol id="i-bar-chart-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
   <path d="M18 17V9"></path>
@@ -92,14 +93,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-nav" data-nav>
     <nav class="container site-nav__inner" aria-label="Primary">
-      <a class="site-nav__brand" href="../index.html">EV</a>
+      <a class="site-nav__brand" href="../index.html">eugene vincent</a>
       <div class="site-nav__links">
-        <a class="nav-link" href="../index.html">Home</a>
-        <a class="nav-link" href="../projects.html" aria-current="page">Projects</a>
-        <a class="nav-link" href="../dashboard.html">Dashboard</a>
-        <a class="nav-link" href="../resume.html">Resume</a>
-        <a class="nav-link" href="../contact.html">Contact</a>
-        <button class="nav-link nav-cmd" data-palette-open aria-label="Open command palette (Ctrl+K)"><span class="nav-cmd__label">Search</span><kbd class="mono">Ctrl K</kbd></button>
+        <a class="nav-link" href="../projects.html" aria-current="page">work</a>
+        <a class="nav-link" href="../resume.html">résumé</a>
+        <a class="nav-link" href="../dashboard.html">homelab</a>
+        <a class="nav-link" href="../contact.html">say hi</a>
       </div>
     </nav>
   </header>
@@ -108,6 +107,7 @@
       <a href="../projects.html">Projects</a><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span>Career Portal</span>
     </nav>
     <header class="cs-hero">
+      <div class="cs-hero__text">
       <div class="cs-hero__cat"><span class="kicker" style="margin:0"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg>Web · PWA</span></div>
       <h1 class="cs-hero__title">Career Portal</h1>
       <p class="cs-hero__thesis">This site — a <b>zero-build</b> vanilla PWA that scores 95+, meets WCAG AA, and proves its own infrastructure with live data.</p>
@@ -123,6 +123,8 @@
         <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-cloudflare"></use></svg>Cloudflare Pages</li>
         <li class="chip">self-hosted fonts</li>
       </ul>
+      </div>
+      <div class="pmedia"><img src="../img/projects/career-portal/card.svg" width="720" height="480" decoding="async" alt="Contrast ratios of this site’s text colours, all above the 4.5 to 1 limit a test enforces"></div>
     </header>
     <section class="cs-section" aria-labelledby="cs-problem-h">
       <span class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>The problem</span>
@@ -137,7 +139,7 @@
       <span class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-network"></use></svg>Architecture</span>
       <h2 class="cs-section__title" id="cs-arch-h">Static files, a CDN, and a live data hook</h2>
       <p class="cs-prose">Hand-written HTML/CSS/JS deploys to Cloudflare Pages; a service worker makes it a PWA; the pages fetch a live homelab snapshot; and a serverless function handles the contact form.</p>
-      <div class="arch-map reveal" role="img" aria-label="Layered architecture: static HTML/CSS/JS, Cloudflare Pages and CDN delivery, a PWA service worker, a live homelab data fetch, and a serverless contact function.">
+      <div class="arch-map" role="img" aria-label="Layered architecture: static HTML/CSS/JS, Cloudflare Pages and CDN delivery, a PWA service worker, a live homelab data fetch, and a serverless contact function.">
         <div class="arch-layer"><span class="arch-layer__label">Source</span><div class="arch-layer__nodes"><span class="arch-node"><svg class="ico" aria-hidden="true"><use href="#i-nodedotjs"></use></svg>HTML + CSS + JS</span><span class="arch-node">token design system</span></div></div>
         <div class="arch-layer"><span class="arch-layer__label">Delivery</span><div class="arch-layer__nodes"><span class="arch-node"><svg class="ico" aria-hidden="true"><use href="#i-cloudflare"></use></svg>Cloudflare Pages</span><span class="arch-node">CDN</span></div></div>
         <div class="arch-layer"><span class="arch-layer__label">PWA</span><div class="arch-layer__nodes"><span class="arch-node">service worker</span><span class="arch-node">offline cache</span></div></div>
@@ -174,22 +176,17 @@
   </main>
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© 2026 Eugene Vincent</p>
-      <nav class="footer__links" aria-label="Profiles and contact">
-        <a href="https://github.com/evince55" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
-        <a href="mailto:eugene.vince55@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>eugene.vince55@gmail.com</a>
+      <nav class="footer__links" aria-label="Elsewhere">
+        <a href="https://github.com/evince55" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener">LinkedIn</a>
+        <a href="../resume.html">Résumé</a>
+        <a href="../contact.html">Email me</a>
       </nav>
+      <p>© 2026 Eugene Vincent</p>
     </div>
   </footer>
   <div id="palette-root"></div>
   <script type="module">import '../js/palette.js';</script>
-  <script type="module">
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-      import('../js/motion.js').then((m) => m.initPageMotion()).catch(() => {});
-    }
-  </script>
-  <script type="module">import { initScrollReveal } from '../js/scroll-reveal.js'; initScrollReveal();</script>
   <script type="module" src="/js/pwa.js?v=19"></script>
 </body>
 </html>

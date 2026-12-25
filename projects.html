@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Projects — Eugene Vincent · System Explorer</title>
+  <title>Projects — Eugene Vincent</title>
   <meta name="description" content="Projects by Eugene Vincent — a filterable, searchable index of AI/LLMOps, homelab infrastructure, iOS, and writing, each with a case study.">
   <link rel="canonical" href="https://chai-homelab.com/projects">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chai-homelab.com/projects">
-  <meta property="og:title" content="Projects — Eugene Vincent · System Explorer">
+  <meta property="og:title" content="Projects — Eugene Vincent">
   <meta property="og:description" content="Projects by Eugene Vincent — a filterable, searchable index of AI/LLMOps, homelab infrastructure, iOS, and writing, each with a case study.">
   <meta property="og:image" content="https://chai-homelab.com/og/card.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Projects — Eugene Vincent · System Explorer">
+  <meta name="twitter:title" content="Projects — Eugene Vincent">
   <meta name="twitter:description" content="Projects by Eugene Vincent — a filterable, searchable index of AI/LLMOps, homelab infrastructure, iOS, and writing, each with a case study.">
   <meta name="twitter:image" content="https://chai-homelab.com/og/card.jpg">
-  <meta name="theme-color" content="#07070b">
+  <meta name="theme-color" content="#1c1b19">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -92,70 +93,35 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-nav" data-nav>
     <nav class="container site-nav__inner" aria-label="Primary">
-      <a class="site-nav__brand" href="index.html">EV</a>
+      <a class="site-nav__brand" href="index.html">eugene vincent</a>
       <div class="site-nav__links">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="projects.html" aria-current="page">Projects</a>
-        <a class="nav-link" href="dashboard.html">Dashboard</a>
-        <a class="nav-link" href="resume.html">Resume</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-        <button class="nav-link nav-cmd" data-palette-open aria-label="Open command palette (Ctrl+K)"><span class="nav-cmd__label">Search</span><kbd class="mono">Ctrl K</kbd></button>
+        <a class="nav-link" href="projects.html" aria-current="page">work</a>
+        <a class="nav-link" href="resume.html">résumé</a>
+        <a class="nav-link" href="dashboard.html">homelab</a>
+        <a class="nav-link" href="contact.html">say hi</a>
       </div>
     </nav>
   </header>
   <main id="main" class="container">
     <div class="px-head">
-      <span class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-cpu"></use></svg>System explorer</span>
       <h1>Projects</h1>
-      <p class="px-head__intro">Everything I've built and run — filter by domain or search by tech. Each card opens a case study: <strong>problem → architecture → decisions → measured outcome</strong>.</p>
+      <p class="px-head__intro">Everything I’ve built and run. Filter by area or search by tech. Each card opens a case study: <strong>problem → architecture → decisions → measured outcome</strong>.</p>
     </div>
-    <div class="explorer">
-      <aside class="exp__aside needs-js" aria-label="Project explorer">
-        <div class="exp__bar"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><input class="exp__search" data-proj-search type="search" placeholder="search projects…" aria-label="Search projects"></div>
-        <p class="exp__label">Explorer</p>
-        <ul class="tree" data-proj-filtergroup role="tree" aria-label="Filter by category">
-      <li class="tree__group">
-        <button class="tree__folder" data-proj-filter="all" aria-expanded="true"><svg class="ico tree__chev" aria-hidden="true"><use href="#i-chevron-right"></use></svg><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"></use></svg> all <span class="tree__count" data-cat-count="all">9</span></button>
-      </li>
-      <li class="tree__group">
-        <button class="tree__folder" data-proj-filter="ai" aria-expanded="true"><svg class="ico tree__chev" aria-hidden="true"><use href="#i-chevron-right"></use></svg><svg class="ico" aria-hidden="true"><use href="#i-cpu"></use></svg> ai/ <span class="tree__count" data-cat-count="ai"></span></button>
-        <ul class="tree__files">
-          <li><a class="tree__file" href="projects/llm-orchestrator.html"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>llm-orchestrator</a></li>
-        </ul>
-      </li>
-      <li class="tree__group">
-        <button class="tree__folder" data-proj-filter="infra" aria-expanded="true"><svg class="ico tree__chev" aria-hidden="true"><use href="#i-chevron-right"></use></svg><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg> infra/ <span class="tree__count" data-cat-count="infra"></span></button>
-        <ul class="tree__files">
-          <li><a class="tree__file" href="projects/homelab.html"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>homelab</a></li>
-          <li><a class="tree__file" href="projects/meshwatch.html"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>meshwatch</a></li>
-          <li><a class="tree__file" href="projects/monitoring-stack.html"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>monitoring-stack</a></li>
-          <li><a class="tree__file" href="projects/minecraft-monitoring.html"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>minecraft-monitoring</a></li>
-          <li><a class="tree__file" href="projects/azure-functions.html"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>azure-functions</a></li>
-        </ul>
-      </li>
-      <li class="tree__group">
-        <button class="tree__folder" data-proj-filter="ios" aria-expanded="true"><svg class="ico tree__chev" aria-hidden="true"><use href="#i-chevron-right"></use></svg><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg> ios/ <span class="tree__count" data-cat-count="ios"></span></button>
-        <ul class="tree__files">
-          <li><a class="tree__file" href="projects/aria.html"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>aria</a></li>
-        </ul>
-      </li>
-      <li class="tree__group">
-        <button class="tree__folder" data-proj-filter="writing" aria-expanded="true"><svg class="ico tree__chev" aria-hidden="true"><use href="#i-chevron-right"></use></svg><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg> writing/ <span class="tree__count" data-cat-count="writing"></span></button>
-        <ul class="tree__files">
-          <li><a class="tree__file" href="projects/audio.html"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>audio</a></li>
-        </ul>
-      </li>
-      <li class="tree__group">
-        <button class="tree__folder" data-proj-filter="web" aria-expanded="true"><svg class="ico tree__chev" aria-hidden="true"><use href="#i-chevron-right"></use></svg><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg> web/ <span class="tree__count" data-cat-count="web"></span></button>
-        <ul class="tree__files">
-          <li><a class="tree__file" href="projects/career-portal.html"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>career-portal</a></li>
-        </ul>
-      </li>
-        </ul>
-      </aside>
-      <div class="exp__main">
+    <div class="px-browse">
+      <div class="px-bar needs-js">
+        <div class="px-chips" role="toolbar" aria-label="Filter by area" data-proj-filtergroup>
+        <button class="chip-toggle" type="button" data-proj-filter="all" aria-pressed="true">All <span class="chip-toggle__n" data-cat-count="all"></span></button>
+        <button class="chip-toggle" type="button" data-proj-filter="ai" aria-pressed="false">AI <span class="chip-toggle__n" data-cat-count="ai"></span></button>
+        <button class="chip-toggle" type="button" data-proj-filter="infra" aria-pressed="false">Infrastructure <span class="chip-toggle__n" data-cat-count="infra"></span></button>
+        <button class="chip-toggle" type="button" data-proj-filter="ios" aria-pressed="false">iOS <span class="chip-toggle__n" data-cat-count="ios"></span></button>
+        <button class="chip-toggle" type="button" data-proj-filter="writing" aria-pressed="false">Writing <span class="chip-toggle__n" data-cat-count="writing"></span></button>
+        <button class="chip-toggle" type="button" data-proj-filter="web" aria-pressed="false">Web <span class="chip-toggle__n" data-cat-count="web"></span></button>
+        </div>
+        <label class="px-search"><span class="visually-hidden">Search projects</span><input data-proj-search type="search" placeholder="Search by name or tech"></label>
+      </div>
+      <div class="px-main">
         <h2 class="visually-hidden">Project index</h2>
-        <div class="proj-grid" data-stagger>
+        <div class="proj-grid">
           <article class="card pcard pcard--flag" data-proj-card data-cat="ai" data-search="llm orchestrator ai ai / llmops tiered routing across local qwen models and claude sonnet/opus with cost-per-task tracking, multi-state classification, and silence detection — hybrid local + cloud inference on one amd rx&nbsp;7600&nbsp;xt. python qwen · llama.cpp claude api rocm / vulkan evals + telemetry flagship">
             <div class="flaghero__body">
               <p class="pcard__meta"><span class="pcard__cat"><svg class="ico" aria-hidden="true"><use href="#i-cpu"></use></svg>AI / LLMOps</span> <span class="pcard__flagtag">Flagship</span></p>
@@ -170,24 +136,11 @@
               </ul>
               <span class="pcard__cta">Read the case study <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
             </div>
-            <div class="flaghero__graph"><svg viewBox="0 0 384 200" role="img" aria-label="Model routing: a prompt is classified, then routed to a small language model running locally or to a frontier model in the cloud, tracked by cost per resolved task.">
-      <path class="ng-edge" d="M84 100 H120"></path>
-      <path class="ng-edge" d="M208 92 C232 92 226 58 250 58"></path>
-      <path class="ng-edge" d="M208 108 C232 108 226 150 250 150"></path>
-      <rect class="ng-node" x="10" y="84" width="74" height="32" rx="7"></rect>
-      <text class="ng-label" x="47" y="104" text-anchor="middle">prompt</text>
-      <rect class="ng-node ng-node--hub" x="120" y="82" width="88" height="36" rx="7"></rect>
-      <text class="ng-label ng-label--accent" x="164" y="104" text-anchor="middle">classifier</text>
-      <rect class="ng-node" x="250" y="42" width="124" height="32" rx="7"></rect>
-      <text class="ng-label" x="312" y="62" text-anchor="middle">SLM · local</text>
-      <rect class="ng-node" x="250" y="134" width="124" height="32" rx="7"></rect>
-      <text class="ng-label" x="312" y="154" text-anchor="middle">LLM · cloud</text>
-      <text class="ng-cap" x="312" y="88" text-anchor="middle">cheap · fast</text>
-      <text class="ng-cap" x="312" y="184" text-anchor="middle">hard tasks</text>
-    </svg></div>
+            <div class="pmedia"><img src="img/projects/llm-orchestrator/card.svg" width="720" height="480" decoding="async" alt="Correct tool calls on 61 unseen tasks: my tuned 3.2 GB model scored 0.82, up from 0.54 before tuning; a purpose-built 9.5 GB model scored 0.62"></div>
           </article>
 
           <article class="card pcard" data-proj-card data-cat="infra" data-search="the homelab infra infrastructure a single-node k3s cluster running grafana, prometheus, loki and argocd — reconciled by argo cd, live uptime, with an ai incident responder and a 12-command discord chatops bot. powers the live metrics on this site. k3s prometheus grafana argocd discord">
+            <div class="pmedia"><picture><source srcset="img/projects/homelab/live-tiles.webp" type="image/webp"><img src="img/projects/homelab/live-tiles.jpg" width="810" height="750" loading="lazy" decoding="async" alt="The homelab dashboard: tick rate, players, tick time, GC time and JVM heap"></picture></div>
             <p class="pcard__meta"><span class="pcard__cat"><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg>Infrastructure</span></p>
             <h3 class="pcard__title"><a href="projects/homelab.html">Homelab Platform</a></h3>
             <p class="pcard__what">A single-node <b>k3s</b> cluster running Grafana, Prometheus, Loki and ArgoCD — reconciled by Argo CD, <b data-live-uptime>95.2%</b> uptime, with an AI incident responder and a 12-command Discord ChatOps bot. Powers the live metrics on this site.</p>
@@ -201,10 +154,11 @@
             <span class="pcard__cta">Case study <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
           </article>
 
-          <article class="card pcard" data-proj-card data-cat="ios" data-search="aria ios ios a free, open-source ios music player for music you own — real-time 10-band parametric eq with autoeq, plain-language library search, 475 tests, zero third-party dependencies. swift swiftui avfoundation fastapi navidrome subsonic">
+          <article class="card pcard" data-proj-card data-cat="ios" data-search="aria ios ios a free, open-source ios music player for music you own — real-time 10-band parametric eq with autoeq, plain-language library search, 466 tests, zero third-party dependencies. swift swiftui avfoundation fastapi">
+            <div class="pmedia pmedia--phones"><picture><source srcset="img/projects/aria/aria-02-player.webp" type="image/webp"><img src="img/projects/aria/aria-02-player.jpg" width="644" height="1400" loading="lazy" decoding="async" alt="Aria’s now-playing screen"></picture><picture><source srcset="img/projects/aria/aria-03-eq.webp" type="image/webp"><img src="img/projects/aria/aria-03-eq.jpg" width="644" height="1400" loading="lazy" decoding="async" alt="Aria’s 10-band equalizer with the Bass Boost preset"></picture></div>
             <p class="pcard__meta"><span class="pcard__cat"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg>iOS</span></p>
             <h3 class="pcard__title"><a href="projects/aria.html">Aria</a></h3>
-            <p class="pcard__what">A free, open-source iOS music player for music you own — real-time 10-band parametric EQ with AutoEQ, plain-language library search, <b>475 tests</b>, <b>zero</b> third-party dependencies.</p>
+            <p class="pcard__what">A free, open-source iOS music player for music you own — real-time 10-band parametric EQ with AutoEQ, plain-language library search, <b>466 tests</b>, <b>zero</b> third-party dependencies.</p>
             <ul class="pcard__stack" aria-label="Stack">
               <li class="chip">Swift</li>
               <li class="chip">SwiftUI</li>
@@ -215,6 +169,7 @@
           </article>
 
           <article class="card pcard" data-proj-card data-cat="writing" data-search="audio notes writing writing measurement-based audiophile write-ups — gear testing, target curves, and the parametric-eq profiles that came out of building aria. measurement parametric eq reviews">
+            <div class="pmedia"><img src="img/projects/audio/card.svg" width="720" height="480" loading="lazy" decoding="async" alt="The frequency response of Aria’s Bass Boost preset: lifts of 6, 5 and 3 dB at 32, 64 and 125 Hz"></div>
             <p class="pcard__meta"><span class="pcard__cat"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg>Writing</span></p>
             <h3 class="pcard__title"><a href="projects/audio.html">Audio Notes</a></h3>
             <p class="pcard__what">Measurement-based audiophile write-ups — gear testing, target curves, and the parametric-EQ profiles that came out of building Aria.</p>
@@ -227,6 +182,7 @@
           </article>
 
           <article class="card pcard" data-proj-card data-cat="infra" data-search="meshwatch infra infrastructure service-mesh observability on k3s — metrics, logs, traces, and ai incident analysis — for $5.12/mo, 60% under serverless. k3s istio prometheus loki tempo">
+            <div class="pmedia"><img src="img/projects/meshwatch/card.svg" width="720" height="480" loading="lazy" decoding="async" alt="MeshWatch costs $5.12 a month, 60% less than the serverless equivalent, and covers metrics, logs and traces"></div>
             <p class="pcard__meta"><span class="pcard__cat"><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg>Infrastructure</span></p>
             <h3 class="pcard__title"><a href="projects/meshwatch.html">MeshWatch</a></h3>
             <p class="pcard__what">Service-mesh observability on k3s — metrics, logs, traces, and AI incident analysis — for <b>$5.12/mo</b>, 60% under serverless.</p>
@@ -241,6 +197,7 @@
           </article>
 
           <article class="card pcard" data-proj-card data-cat="infra" data-search="monitoring stack infra infrastructure gitops observability: a 20-panel grafana dashboard and 7 alert rules across 5 services, every piece declared in git and deployed by argocd. argocd cert-manager external secrets loki">
+            <div class="pmedia"><img src="img/projects/monitoring-stack/card.svg" width="720" height="480" loading="lazy" decoding="async" alt="Twenty Grafana panels and seven alert rules covering five services, all declared in one Git repo"></div>
             <p class="pcard__meta"><span class="pcard__cat"><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg>Infrastructure</span></p>
             <h3 class="pcard__title"><a href="projects/monitoring-stack.html">Monitoring Stack</a></h3>
             <p class="pcard__what">GitOps observability: a <b>20-panel</b> Grafana dashboard and <b>7</b> alert rules across 5 services, every piece declared in Git and deployed by ArgoCD.</p>
@@ -254,6 +211,7 @@
           </article>
 
           <article class="card pcard" data-proj-card data-cat="infra" data-search="minecraft monitoring infra infrastructure a papermc server wired into the cluster's observability stack: live uptime, tps-drop alerts, and a 12-command discord bot. papermc jmx + rcon discord.py grafana">
+            <div class="pmedia"><img src="img/projects/minecraft-monitoring/card.svg" width="720" height="480" loading="lazy" decoding="async" alt="The Discord bot’s twelve slash commands; three of them ask a local language model"></div>
             <p class="pcard__meta"><span class="pcard__cat"><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg>Infrastructure</span></p>
             <h3 class="pcard__title"><a href="projects/minecraft-monitoring.html">Minecraft Monitoring</a></h3>
             <p class="pcard__what">A PaperMC server wired into the cluster's observability stack: <b data-live-uptime>95.2%</b> uptime, TPS-drop alerts, and a 12-command Discord bot.</p>
@@ -267,6 +225,7 @@
           </article>
 
           <article class="card pcard" data-proj-card data-cat="infra" data-search="azure functions infra infrastructure serverless health checks every 15 min with 5-minute dedup windows that stop discord alert storms. python azure functions service bus pydantic">
+            <div class="pmedia"><img src="img/projects/azure-functions/card.svg" width="720" height="480" loading="lazy" decoding="async" alt="Health checks run every 15 minutes, and repeats inside a five-minute window become one alert"></div>
             <p class="pcard__meta"><span class="pcard__cat"><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg>Infrastructure</span></p>
             <h3 class="pcard__title"><a href="projects/azure-functions.html">Azure Functions</a></h3>
             <p class="pcard__what">Serverless health checks every <b>15 min</b> with 5-minute dedup windows that stop Discord alert storms.</p>
@@ -280,6 +239,7 @@
           </article>
 
           <article class="card pcard" data-proj-card data-cat="web" data-search="career portal web web this site: a vanilla-js pwa with no runtime dependencies — lighthouse 95+, wcag 2.1 accessible, hosted free on cloudflare pages. vanilla js cloudflare pwa wcag 2.1">
+            <div class="pmedia"><img src="img/projects/career-portal/card.svg" width="720" height="480" loading="lazy" decoding="async" alt="Contrast ratios of this site’s text colours, all above the 4.5 to 1 limit a test enforces"></div>
             <p class="pcard__meta"><span class="pcard__cat"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg>Web</span></p>
             <h3 class="pcard__title"><a href="projects/career-portal.html">Career Portal</a></h3>
             <p class="pcard__what">This site: a vanilla-JS PWA with <b>no runtime dependencies</b> — Lighthouse 95+, WCAG 2.1 accessible, hosted free on Cloudflare Pages.</p>
@@ -298,27 +258,21 @@
   </main>
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© 2026 Eugene Vincent</p>
-      <nav class="footer__links" aria-label="Profiles and contact">
-        <a href="https://github.com/evince55" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
-        <a href="mailto:eugene.vince55@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>eugene.vince55@gmail.com</a>
+      <nav class="footer__links" aria-label="Elsewhere">
+        <a href="https://github.com/evince55" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener">LinkedIn</a>
+        <a href="resume.html">Résumé</a>
+        <a href="contact.html">Email me</a>
       </nav>
+      <p>© 2026 Eugene Vincent</p>
     </div>
   </footer>
   <div id="palette-root"></div>
   <script type="module">import './js/palette.js';</script>
   <script type="module">
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-      import('./js/motion.js').then((m) => m.initPageMotion()).catch(() => {});
-    }
-  </script>
-  <script type="module">
     import { initHomeLive } from './js/home-live.js';
-    import { initScrollReveal } from './js/scroll-reveal.js';
     import { initProjectsFilter } from './js/projects-filter.js';
     window.__liveReady = initHomeLive();
-    initScrollReveal();
     initProjectsFilter();
   </script>
   <script type="module" src="/js/pwa.js?v=19"></script>

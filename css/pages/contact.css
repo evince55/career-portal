@@ -1,123 +1,34 @@
-/* ============================================================================
-   Contact — chai-homelab.com v3.  Accent = magenta (data-page="contact").
-   Character: PLAYFUL. An interactive terminal/REPL is the primary surface; a
-   plain, accessible email form is the progressive-enhancement baseline beneath
-   it. No JS OR small screen  ->  the terminal hides and the real form shows.
-   ========================================================================== */
+/* Contact — v4, the homepage's dark desk.
+   The plain form is the page: it posts to /api/contact with JS and falls back
+   to mailto: without it (js/contact.js). */
 
-.contact-head { padding-block: var(--sp-8) var(--sp-5); }
-.contact-head h1 { font-size: var(--fs-5); letter-spacing: -0.02em; }
-.contact-head__sub { margin-top: var(--sp-2); color: var(--text-2); max-width: 60ch; }
+.contact-head { padding-block: clamp(16px, 4vw, 48px) clamp(24px, 4vw, 36px); }
+.contact-head h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.02; letter-spacing: -0.03em; }
+.contact-head__sub { margin-top: 16px; color: var(--text-2); max-width: 32em; font-size: clamp(18px, 2vw, 21px); line-height: 1.45; }
 
-.contact-stage { display: grid; gap: var(--sp-6); max-width: 760px; }
+.contact-stage { display: grid; gap: 24px; max-width: 680px; }
+.contact-form-wrap { scroll-margin-top: 24px; }
+.contact-form { background: var(--bg-2); border-radius: 6px; padding: clamp(20px, 4vw, 32px); border-top: 6px solid var(--accent); }
+.contact-form .field__input { background: var(--bg-0); }
+.contact-form textarea.field__input { min-height: 150px; resize: vertical; }
+.contact-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.contact-form__direct { color: var(--text-3); font-size: 15px; }
+.contact-form__direct a { color: var(--text-2); }
+.contact-form__direct a:hover { color: #fff; }
 
-/* ---------- terminal ---------- */
-.terminal {
-  position: relative;
-  background: #0a0a11;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-2);
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px var(--accent-faint);
-  font-family: var(--font-mono);
-}
-/* faint CRT scanlines — decorative, low-contrast, non-interactive */
-.terminal::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: repeating-linear-gradient(color-mix(in srgb, var(--accent) 6%, transparent) 0 1px, transparent 1px 3px);
-  opacity: 0.5; pointer-events: none; mix-blend-mode: screen;
-}
-.terminal__bar {
-  display: flex; align-items: center; gap: var(--sp-3);
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--bg-2);
-  border-bottom: 1px solid var(--line);
-}
-.terminal__dots { display: flex; gap: 7px; }
-.terminal__dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); }
-.terminal__dots i:first-child { background: var(--accent); }
-.terminal__title { font-size: var(--fs-0); color: var(--text-3); }
-.terminal__skip {
-  margin-left: auto;
-  border: 1px solid var(--line-strong); border-radius: var(--r-1);
-  background: none; color: var(--text-2); font: inherit; font-family: var(--font-mono); font-size: var(--fs-0);
-  padding: var(--sp-1) var(--sp-3); min-height: 32px; cursor: pointer;
-}
-.terminal__skip:hover { border-color: var(--accent); color: var(--accent); }
-
-.terminal__body {
-  padding: var(--sp-4);
-  min-height: 280px;
-  max-height: 60vh;
-  overflow-y: auto;
-  font-size: var(--fs-1);
-  line-height: 1.65;
-  color: var(--text-2);
-  position: relative; z-index: 1;
-}
-.t-line { white-space: pre-wrap; overflow-wrap: anywhere; }
-.t-line + .t-line { margin-top: 2px; }
-.t-echo { color: var(--text-1); }
-.t-prompt { color: var(--accent); user-select: none; }
-.t-out { color: var(--text-2); }
-.t-out a { color: var(--accent); }
-.t-key { color: var(--accent); }
-.t-err { color: var(--err); }
-.t-muted { color: var(--text-3); }
-.t-gap { height: var(--sp-3); }
-
-.terminal__inputline {
-  display: flex; align-items: center; gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-4);
-  border-top: 1px solid var(--line);
-  position: relative; z-index: 1;
-}
-.terminal__inputline .t-prompt { flex: none; }
-.terminal__input {
-  flex: 1; min-width: 0;
-  background: none; border: 0; color: var(--text-1);
-  font: inherit; font-family: var(--font-mono); font-size: var(--fs-1);
-  caret-color: var(--accent);
-}
-.terminal__input:focus { outline: none; }
-
-/* ---------- form (progressive baseline) ---------- */
-.contact-form-wrap { scroll-margin-top: 90px; }
-.contact-form-wrap__head { margin-bottom: var(--sp-4); }
-.contact-form-wrap__head h2 { font-size: var(--fs-3); }
-.contact-form-wrap__head p { color: var(--text-3); font-size: var(--fs-1); margin-top: var(--sp-1); }
-.contact-form { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-3); padding: var(--sp-6); }
-.contact-form textarea.field__input { min-height: 130px; resize: vertical; }
-.contact-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
-.contact-form__direct { color: var(--text-3); font-size: var(--fs-1); }
-.contact-form__direct a { color: var(--accent); }
-
-.form-status { display: none; margin-top: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-2); font-size: var(--fs-1); }
+.form-status { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 6px; font-size: 15px; }
 .form-status.is-on { display: block; }
-.form-status.is-ok { background: color-mix(in srgb, var(--ok) 10%, var(--bg-1)); border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); color: var(--text-1); }
-.form-status.is-err { background: color-mix(in srgb, var(--err) 10%, var(--bg-1)); border: 1px solid color-mix(in srgb, var(--err) 40%, transparent); color: var(--text-1); }
+.form-status.is-ok { background: color-mix(in srgb, var(--ok) 10%, var(--bg-1)); border-left: 4px solid var(--ok); color: var(--text-1); }
+.form-status.is-err { background: color-mix(in srgb, var(--err) 10%, var(--bg-1)); border-left: 4px solid var(--err); color: var(--text-1); }
 .form-status a { color: var(--accent); }
 
 /* ---------- other ways to reach ---------- */
-.contact-channels { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
+.contact-channels { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .contact-channels a {
-  display: inline-flex; align-items: center; gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-4); min-height: 44px;
-  border: 1px solid var(--line-strong); border-radius: var(--r-1);
-  color: var(--text-2); text-decoration: none; font-family: var(--font-mono); font-size: var(--fs-1);
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; min-height: 44px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 700;
 }
-.contact-channels a:hover { border-color: var(--accent); color: var(--accent); }
-
-/* ---------- progressive enhancement gating ----------
-   Default (no JS): terminal hidden, form shown & working (mailto action).
-   With JS: terminal shown; form hidden until a command / the skip button reveals it. */
-html:not(.js) .terminal { display: none; }
-html.js .contact-form-wrap { display: none; }
-html.js .contact-form-wrap.is-revealed { display: block; }
-
-/* Small screens: skip the terminal entirely, show the real form. */
-@media (max-width: 620px) {
-  .terminal { display: none !important; }
-  .contact-form-wrap { display: block !important; }
-}
+.contact-channels a:hover { border-color: var(--text-3); color: var(--text-1); }
+.contact-channels .ico { display: none; }

@@ -6,7 +6,7 @@
   <title>Resume — Eugene Vincent</title>
   <meta name="description" content="Resume of Eugene Vincent: UIC CS (May 2028) seeking a Summer 2027 SWE internship. SLM reproduction, an open-source iOS app, and a Kubernetes homelab.">
   <link rel="canonical" href="https://chai-homelab.com/resume">
-  <meta name="theme-color" content="#07070b">
+  <meta name="theme-color" content="#1c1b19">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://chai-homelab.com/resume">
   <meta property="og:title" content="Resume — Eugene Vincent">
@@ -17,7 +17,8 @@
   <meta name="twitter:description" content="Resume of Eugene Vincent: UIC CS (May 2028) seeking a Summer 2027 SWE internship. SLM reproduction, an open-source iOS app, and a Kubernetes homelab.">
   <meta name="twitter:image" content="https://chai-homelab.com/og/card.jpg">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -40,21 +41,18 @@
 
   <header class="site-nav" data-nav>
     <nav class="container site-nav__inner" aria-label="Primary">
-      <a class="site-nav__brand" href="index.html">EV</a>
+      <a class="site-nav__brand" href="index.html">eugene vincent</a>
       <div class="site-nav__links">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="projects.html">Projects</a>
-        <a class="nav-link" href="dashboard.html">Dashboard</a>
-        <a class="nav-link" href="resume.html" aria-current="page">Resume</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-        <button class="nav-link nav-cmd" data-palette-open aria-label="Open command palette (Ctrl+K)"><span class="nav-cmd__label">Search</span><kbd class="mono">Ctrl K</kbd></button>
+        <a class="nav-link" href="projects.html">work</a>
+        <a class="nav-link" href="resume.html" aria-current="page">résumé</a>
+        <a class="nav-link" href="dashboard.html">homelab</a>
+        <a class="nav-link" href="contact.html">say hi</a>
       </div>
     </nav>
   </header>
 
   <main id="main" class="container">
     <header class="rs-head">
-      <span class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-terminal"></use></svg>~/resume</span>
       <h1 class="rs-head__name">Eugene Vincent</h1>
       <p class="rs-head__role">Software engineer working where infrastructure meets applied AI. Seeking a <b>Summer 2027 software development internship</b>.</p>
       <p class="rs-head__meta">
@@ -79,7 +77,7 @@
 
     <section class="rs-section" aria-labelledby="rs-summary">
       <h2 class="rs-section__title" id="rs-summary">Summary</h2>
-      <p class="rs-summary">Computer science student at UIC and a Chancellor&rsquo;s Fellows Scholar who builds systems end to end and measures them honestly: a reduced-scale reproduction of an NVIDIA small-language-model result run on my own agent telemetry, a free and open-source iOS music player with 475 automated tests, and a Kubernetes homelab I operate like production. Seeking a <b>Summer 2027 software development internship</b>.</p>
+      <p class="rs-summary">Computer science student at UIC and a Chancellor&rsquo;s Fellows Scholar who builds systems end to end and measures them honestly: a reduced-scale reproduction of an NVIDIA small-language-model result run on my own agent telemetry, a free and open-source iOS music player with 466 automated tests, and a Kubernetes homelab I operate like production. Seeking a <b>Summer 2027 software development internship</b>.</p>
     </section>
 
     <section class="rs-section" aria-labelledby="rs-edu">
@@ -136,10 +134,10 @@
           <span class="rs-entry__kind">Jun 2026 &ndash; Present</span>
         </div>
         <ul class="rs-entry__bullets">
-          <li>Built a free, MIT-licensed iOS 16.6+ player in SwiftUI with <b>zero third-party dependencies</b>: a real-time <b>10-band parametric EQ</b> with AutoEQ headphone profiles, an offline FLAC/ALAC library, and support for Navidrome and other Subsonic servers.</li>
+          <li>Built a free, MIT-licensed iOS 16.6+ player in SwiftUI with <b>zero third-party dependencies</b>: a real-time <b>10-band parametric EQ</b> with AutoEQ headphone profiles, an offline FLAC/ALAC library, and an optional server you can host yourself.</li>
           <li>Built &ldquo;Ask Your Library&rdquo; search end to end, combining keyword (BM25) and semantic similarity into one ranking that falls back to keyword-only if the embedding service is down.</li>
           <li>Designed the index private by default: per-device indexing, uploads only for changed tracks, no search terms in logs, and a one-request wipe of a device&rsquo;s index.</li>
-          <li>Covered it with <b>475 iOS tests</b> plus a <b>121-test</b> Python backend, made the server self-hostable with one Docker Compose command, and shipped a <a href="https://youtu.be/6-EzJsHOPM0" rel="noopener">2-minute demo</a>.</li>
+          <li>Covered it with <b>466 iOS tests</b> plus a <b>164-test</b> Python backend, made the server self-hostable with one Docker Compose command, and shipped a <a href="https://youtu.be/6-EzJsHOPM0" rel="noopener">2-minute demo</a>.</li>
         </ul>
         <ul class="rs-entry__stack" aria-label="Stack">
           <li class="chip">Swift</li><li class="chip">SwiftUI</li><li class="chip">AVFoundation</li><li class="chip">FastAPI</li><li class="chip">SQLite</li><li class="chip"><a href="https://github.com/evince55/Aria" rel="noopener">evince55/Aria</a></li>
@@ -202,12 +200,13 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>&copy; 2026 Eugene Vincent</p>
-      <nav class="footer__links" aria-label="Profiles and contact">
-        <a href="https://github.com/evince55" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
-        <a href="mailto:eugene.vince55@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>eugene.vince55@gmail.com</a>
+      <nav class="footer__links" aria-label="Elsewhere">
+        <a href="https://github.com/evince55" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener">LinkedIn</a>
+        <a href="resume.html">Résumé</a>
+        <a href="contact.html">Email me</a>
       </nav>
+      <p>© 2026 Eugene Vincent</p>
     </div>
   </footer>
 

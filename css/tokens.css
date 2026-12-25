@@ -1,10 +1,10 @@
 /* ============================================================================
-   Design tokens — chai-homelab.com v3 (visual overhaul)
+   Design tokens — chai-homelab.com v4 (the dark desk)
    Single source of truth for color, type, space, radius, motion.
 
    THE SPINE (identical on every page):
    - one neutral surface + text ramp
-   - one 2-font pairing: Space Grotesk (display/sans) + JetBrains Mono (mono)
+   - fonts: Bricolage Grotesque (display) + Instrument Sans (body) + JetBrains Mono (mono)
    - one type scale, one spacing scale, one easing curve
    - ONE harmonious accent family; each page selects exactly one member via
      <body data-page="home|projects|dashboard|contact"> — everything else in
@@ -17,17 +17,25 @@
 
 :root {
   /* ---- surfaces: near-black, faint cool cast, layered elevation ---- */
-  --bg-0: #07070b;   /* page background            */
-  --bg-1: #0e0e15;   /* raised band / section fill */
-  --bg-2: #16161f;   /* card / input surface       */
-  --bg-3: #1e1e2a;   /* hover / elevated surface    */
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
+  /* v4: warm near-black, the homepage's desk */
+  --bg-0: #1c1b19;   /* page background            */
+  --bg-1: #211f1d;   /* raised band / section fill */
+  --bg-2: #262421;   /* card / input surface       */
+  --bg-3: #2e2c28;   /* hover / elevated surface    */
+  --line: #34312d;
+  --line-strong: #4a4640;
 
   /* ---- text ramp (AA on every surface above) ---- */
-  --text-1: #f2f0f7;   /* headings, primary        (>=14.5:1) */
-  --text-2: #bdbace;   /* body                     (>=8.6:1)  */
-  --text-3: #8a889f;   /* meta, labels, captions   (>=4.7:1)  */
+  --text-1: #e6e0d6;   /* headings, primary */
+  --text-2: #c4bdb3;   /* body              */
+  --text-3: #a8a199;   /* meta, labels, captions */
+  --text-4: #8a847b;   /* decorative only (axis ticks), not body text */
+
+  /* ---- v4 project lines: the train-map colours. Decorative (stripes, bars,
+     map lines) — red is under 4.5:1 as text, so never use these for copy. ---- */
+  --line-aria: #e27ea6;
+  --line-repro: #29abe2;
+  --line-homelab: #e0344f;
 
   /* ---- status (dashboard, forms) — AA on all surfaces ---- */
   --ok:   #4ade80;
@@ -42,14 +50,16 @@
        *-core = a deeper, decorative-only variant for hero fields, glows and
                 gradients (never used as text, so no contrast floor).
      ==================================================================== */
-  --accent-home:            #2bd7d6;   /* electric cyan   — signature / cinematic */
-  --accent-home-core:       #009a9a;
-  --accent-projects:        #8099ff;   /* indigo-violet   — code / IDE / depth    */
-  --accent-projects-core:   #4c5fbe;
-  --accent-dashboard:       #44e4a4;   /* emerald         — health / live / ops   */
-  --accent-dashboard-core:  #009e5f;
-  --accent-contact:         #f577c8;   /* magenta-pink    — playful closer        */
-  --accent-contact-core:    #b7348e;
+  /* v4: one warm amber everywhere, like the homepage. The four names stay so
+     page CSS keeps working; they no longer differ per page. */
+  --accent-home:            #e9a65c;
+  --accent-home-core:       #a8692a;
+  --accent-projects:        #e9a65c;
+  --accent-projects-core:   #a8692a;
+  --accent-dashboard:       #e9a65c;
+  --accent-dashboard-core:  #a8692a;
+  --accent-contact:         #e9a65c;
+  --accent-contact-core:    #a8692a;
 
   /* Active accent — defaults to Home; overridden per page below.
      Derived tints use color-mix so every page gets a full accent set for free. */
@@ -63,8 +73,8 @@
   --accent-wash:  color-mix(in srgb, var(--accent)  6%, var(--bg-1)); /* tinted surface         */
 
   /* ---- type ---- */
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-sans:    'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans:    'Instrument Sans', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --font-body:    var(--font-sans);   /* alias kept for older consumers */
   --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
 
@@ -106,7 +116,7 @@
   --t-slower: 720ms;   /* cinematic hero reveals */
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);   /* the site's single signature curve */
 
-  --maxw: 1120px;      /* content column */
+  --maxw: 1180px;      /* content column (same as the homepage) */
   --maxw-wide: 1320px; /* hero / full-bleed rows */
 }
 

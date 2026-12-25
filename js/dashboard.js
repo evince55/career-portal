@@ -141,7 +141,7 @@ function applyData(data, staleFlag) {
   { const s = rcon == null ? 'stale' : band(rcon, 1000, 3000); setDot('rcon', s); statuses.push(s); }
 
   // --- server info ---
-  const info = { name: srv.name, version: srv.version, java: srv.javaVersion, restart: srv.lastRestart ? relTime(srv.lastRestart) + ' ago' : '—' };
+  const info = { name: srv.name, version: srv.version, java: srv.javaVersion, restart: srv.lastRestart ? relTime(srv.lastRestart) : '—' };
   for (const [k, v] of Object.entries(info)) { const el = $(`[data-info="${k}"]`); if (el) el.textContent = v || '—'; }
 
   // --- overall + timestamp ---

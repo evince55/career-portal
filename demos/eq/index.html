@@ -6,10 +6,10 @@
   <title>Aria EQ playground · Eugene Vincent</title>
   <meta name="description" content="Aria's 10-band EQ rebuilt with the Web Audio API: the same bands, gain range and presets as the iOS app, on a generated test signal.">
   <link rel="canonical" href="https://chai-homelab.com/demos/eq/">
-  <meta name="theme-color" content="#15130f">
+  <meta name="theme-color" content="#1c1b19">
   <link rel="icon" type="image/svg+xml" href="../../icons/icon.svg">
-  <link rel="preload" href="../../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="eq.css">
   <script>
     // ?embed hides the page chrome so the demo can sit in an <iframe> on a case study.
@@ -18,9 +18,16 @@
 </head>
 <body>
   <a class="skip" href="#eq">Skip to the equalizer</a>
-  <header class="top">
-    <a class="back" href="/projects/aria">&larr; Aria case study</a>
+  <header class="wrap nav">
+    <a class="nav__brand" href="../../index.html">eugene vincent</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../../projects.html">work</a>
+      <a href="../../resume.html">résumé</a>
+      <a href="../../dashboard.html">homelab</a>
+      <a href="../../contact.html">say hi</a>
+    </nav>
   </header>
+  <p class="wrap crumb"><a href="../../projects/aria.html">Aria</a> › EQ demo</p>
 
   <main id="eq" class="eq">
     <div class="eq__head">
@@ -109,6 +116,16 @@
       <p class="noscript" id="noaudio" hidden>This browser has no Web Audio support, so the curve is shown but nothing will play.</p>
     </footer>
   </main>
+
+  <footer class="wrap foot">
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/evince55" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener">LinkedIn</a>
+      <a href="../../resume.html">Résumé</a>
+      <a href="../../contact.html">Email me</a>
+    </nav>
+    <p>© 2026 Eugene Vincent</p>
+  </footer>
 
   <script type="module" src="eq.js"></script>
 </body>

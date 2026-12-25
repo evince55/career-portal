@@ -15,16 +15,17 @@
   <meta name="twitter:title" content="LLMOps &amp; SLM Reproduction — Case Study · Eugene Vincent">
   <meta name="twitter:description" content="Replicating NVIDIA's 'Small Language Models are the Future of Agentic AI' end to end: a converted 3.2 GB model beats a purpose-built 9.5 GB one, 0.82 to 0.62.">
   <meta name="twitter:image" content="https://chai-homelab.com/og/card.jpg">
-  <meta name="theme-color" content="#07070b">
+  <meta name="theme-color" content="#1c1b19">
   <link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
-  <link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/pages/case-study.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-page="projects">
+<body data-page="projects" style="--proj: var(--line-repro)">
   <svg class="icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path>
   <path d="M7 17 17 7"></path></symbol><symbol id="i-bar-chart-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
   <path d="M18 17V9"></path>
@@ -93,14 +94,12 @@
 
   <header class="site-nav" data-nav>
     <nav class="container site-nav__inner" aria-label="Primary">
-      <a class="site-nav__brand" href="../index.html">EV</a>
+      <a class="site-nav__brand" href="../index.html">eugene vincent</a>
       <div class="site-nav__links">
-        <a class="nav-link" href="../index.html">Home</a>
-        <a class="nav-link" href="../projects.html" aria-current="page">Projects</a>
-        <a class="nav-link" href="../dashboard.html">Dashboard</a>
-        <a class="nav-link" href="../resume.html">Resume</a>
-        <a class="nav-link" href="../contact.html">Contact</a>
-        <button class="nav-link nav-cmd" data-palette-open aria-label="Open command palette (Ctrl+K)"><span class="nav-cmd__label">Search</span><kbd class="mono">Ctrl K</kbd></button>
+        <a class="nav-link" href="../projects.html" aria-current="page">work</a>
+        <a class="nav-link" href="../resume.html">résumé</a>
+        <a class="nav-link" href="../dashboard.html">homelab</a>
+        <a class="nav-link" href="../contact.html">say hi</a>
       </div>
     </nav>
   </header>
@@ -114,6 +113,7 @@
 
     <!-- 1 · Hero -->
     <header class="cs-hero">
+      <div class="cs-hero__text">
       <div class="cs-hero__cat">
         <span class="kicker" style="margin:0"><svg class="ico" aria-hidden="true"><use href="#i-cpu"></use></svg>AI / LLMOps · Python</span>
         <span class="cs-hero__flag">Flagship</span>
@@ -133,6 +133,8 @@
         <li class="chip">JSONL telemetry</li>
         <li class="chip">pytest</li>
       </ul>
+      </div>
+      <div class="pmedia"><img src="../img/projects/llm-orchestrator/card.svg" width="720" height="480" decoding="async" alt="Correct tool calls on 61 unseen tasks: my tuned 3.2 GB model scored 0.82, up from 0.54 before tuning; a purpose-built 9.5 GB model scored 0.62"></div>
     </header>
 
     <!-- 1.5 · Research basis -->
@@ -150,6 +152,10 @@
         <p>That measures whether conversion is <em>worth doing</em>. It doesn't do it. So I ran the actual pipeline — twice.</p>
         <p class="cs-outcomes__note">Full method, every caveat, and the twenty-five findings: <a href="https://github.com/evince55/aria-llmops/blob/main/docs/REPRODUCTION.md" rel="noopener">the reproduction write-up</a> in <a href="https://github.com/evince55/aria-llmops" rel="noopener">evince55/aria-llmops</a>.</p>
       </div>
+      <figure class="cs-figure">
+        <a href="../img/projects/llm-orchestrator/flywheel-s1-s6.svg"><img src="../img/projects/llm-orchestrator/flywheel-s1-s6.svg" width="1200" height="760" loading="lazy" decoding="async" alt="The paper’s six steps as I built them, in a loop: collect usage, curate it, cluster the tasks, select a model, fine-tune it, then measure and repeat"></a>
+        <figcaption>The paper’s six steps, and what each one became in my repo. Select the diagram to open it full size.</figcaption>
+      </figure>
     </section>
 
     <!-- 1.6 · The reproduction -->
@@ -172,7 +178,7 @@
       <p class="cs-prose">The paper trains on 10,000&ndash;100,000 examples. I could only reach 460, so I lifted the generator&rsquo;s ceiling and ran the whole range to find out whether it mattered. The rule for reading the answer — <em>plateau if the best larger arm gains under 0.05</em> — was fixed before any data existed.</p>
 
       <div class="cs-diagram-wrap">
-        <figure class="cs-diagram reveal">
+        <figure class="cs-diagram">
           <svg viewBox="0 0 400 210" role="img" aria-label="Line chart of strict accuracy against training-set size on a 61-task held-out set. 460 examples scores 0.853, 1,000 scores 0.853, 2,500 peaks at 0.885, 5,000 falls to 0.836 and 10,000 stays at 0.836 — below the 460-example baseline. Twenty-one times the data buys 3.3 points and then regresses.">
             <!-- baseline reference -->
             <line x1="46" y1="72" x2="376" y2="72" stroke="var(--text-3)" stroke-width="1" stroke-dasharray="3 4" opacity=".55"></line>
@@ -233,7 +239,7 @@
       <h2 class="cs-section__title" id="cs-arch">Tiered routing, local-first inference</h2>
       <p class="cs-prose">A task is classified, then the router picks the cheapest tier that can handle it. Local models carry the routine majority; Claude is reserved for the hard tail. Every call is logged, scored, and fed back into the routing decision.</p>
       <div class="cs-diagram-wrap">
-        <figure class="cs-diagram reveal">
+        <figure class="cs-diagram">
           <svg viewBox="0 0 360 556" role="img" aria-label="Flow diagram: a task or prompt from Claude Code or opencode is typed by a multi-state classifier with silence detection, then the cost-aware ModelRouter routes it to either the local tier (quantized 9B or 35B small language model on an AMD RX 7600 XT via llama.cpp) or the cloud tier (Claude Sonnet or Opus). Both feed a cost monitor that measures dollars per resolved task, then a telemetry ledger (events.jsonl) that drives evals and a dashboard and feeds back to tune the router.">
             <!-- connectors (draw-in) -->
             <path class="flow-line" pathLength="1" d="M180 58 V78"></path>
@@ -385,27 +391,19 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© 2026 Eugene Vincent</p>
-      <nav class="footer__links" aria-label="Profiles and contact">
-        <a href="https://github.com/evince55" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
-        <a href="mailto:eugene.vince55@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>eugene.vince55@gmail.com</a>
+      <nav class="footer__links" aria-label="Elsewhere">
+        <a href="https://github.com/evince55" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener">LinkedIn</a>
+        <a href="../resume.html">Résumé</a>
+        <a href="../contact.html">Email me</a>
       </nav>
+      <p>© 2026 Eugene Vincent</p>
     </div>
   </footer>
 
   <div id="palette-root"></div>
 
   <script type="module">import '../js/palette.js';</script>
-  <script type="module">
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-      import('../js/motion.js').then((m) => m.initPageMotion()).catch(() => {});
-    }
-  </script>
-  <script type="module">
-    import { initScrollReveal } from '../js/scroll-reveal.js';
-    initScrollReveal();
-  </script>
   <script type="module" src="/js/pwa.js?v=19"></script>
 </body>
 </html>

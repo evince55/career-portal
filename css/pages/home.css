@@ -5,27 +5,7 @@
    Class names are prefixed `h-` so nothing collides with base.css (.card,
    .btn, .footer, .chip ... still style the other pages). */
 
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  src: url('../../fonts/bricolage-grotesque-700.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Instrument Sans';
-  src: url('../../fonts/instrument-sans-400.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Instrument Sans';
-  src: url('../../fonts/instrument-sans-700.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* Fonts (Bricolage Grotesque, Instrument Sans) are declared once in base.css. */
 
 body[data-page='home'] {
   --h-bg: #1c1b19;
@@ -37,7 +17,6 @@ body[data-page='home'] {
   --h-text-3: #a8a199;
   --h-text-4: #8a847b;
   --h-accent: #e9a65c;
-  --h-prompt: #d9a35f;
   --h-pink: #e27ea6;
   --h-blue: #29abe2;
   --h-red: #e0344f;
@@ -70,16 +49,8 @@ body[data-page='home'] p { max-width: none; }
 .h-section { padding-bottom: clamp(64px, 9vw, 112px); }
 .h-h2 { margin: 0; font-size: clamp(28px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.02em; }
 
-/* ✎ Your words — every place the owner's own voice still has to go. */
-.h-prompt {
-  margin: 0;
-  color: var(--h-prompt);
-  border-left: 2px dashed var(--h-prompt);
-  padding-left: 12px;
-  font-size: 14px;
-  line-height: 1.45;
-  text-wrap: pretty;
-}
+/* The personal line on each project card: why I built it. */
+.h-card__why { margin: 0; color: var(--h-text); text-wrap: pretty; }
 
 /* ---- Nav ---- */
 .h-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; padding: 26px 0; }
@@ -98,8 +69,6 @@ body[data-page='home'] .h-nav__links a:hover { color: var(--h-text); }
 }
 .h-hero__text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .h-hero__where { margin: 0; font-size: 15px; color: var(--h-text-3); }
-.h-hero__intro { display: flex; flex-direction: column; gap: 8px; border-left: 2px dashed var(--h-prompt); padding-left: 14px; }
-.h-hero__intro .h-prompt { border: 0; padding: 0; font-size: 13px; line-height: 1.4; font-weight: 700; }
 .h-hero h1 { margin: 0; font-size: clamp(34px, 5.2vw, 54px); line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; }
 .h-hero__lede { margin: 0; font-size: clamp(16px, 1.6vw, 18px); color: var(--h-text-2); max-width: 30em; text-wrap: pretty; }
 .h-hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
@@ -152,17 +121,20 @@ body[data-page='home'] .h-btn--ghost:hover { border-color: var(--h-text-3); }
 .h-media--aria { position: relative; display: flex; justify-content: center; gap: 4%; padding-top: 22px; overflow: hidden; }
 .h-media--aria picture { display: contents; }
 .h-media--aria img { width: 40%; max-width: 190px; height: auto; border-radius: 14px; align-self: flex-start; }
-.h-media--aria .h-shot-2 { margin-top: 34px; }
+/* Cropped above the app's old paid-feature button; Aria is entirely free now. */
+.h-media--aria .h-shot-2 { align-self: flex-end; aspect-ratio: 644 / 1190; max-height: 274px; object-fit: cover; object-position: top; border-radius: 14px 14px 0 0; }
 .h-media__badge {
   position: absolute; left: 14px; bottom: 14px;
   display: flex; align-items: center; gap: 10px;
   background: rgba(28, 27, 25, 0.9); padding: 9px 16px 9px 10px; border-radius: 999px;
-  font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--h-prompt);
+  font-size: 14px; font-weight: 700; line-height: 1.2; text-decoration: none;
 }
+body[data-page='home'] .h-media__badge { color: var(--h-text); }
+body[data-page='home'] .h-media__badge:hover { color: #fff; background: rgba(28, 27, 25, 0.98); }
 .h-media__badge i { font-style: normal; width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--h-pink); color: var(--h-bg); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; }
 
 /* Homelab: the live dashboard tiles */
-.h-media--homelab { position: relative; overflow: hidden; background: #07060c; height: auto; aspect-ratio: 810 / 750; }
+.h-media--homelab { position: relative; overflow: hidden; background: var(--bg-0); height: auto; aspect-ratio: 810 / 750; }
 .h-media--homelab img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center top; }
 
 /* Live readings on the homelab card (honesty contract: js/home-live.js) */
@@ -200,8 +172,8 @@ body[data-page='home'] .h-btn--ghost:hover { border-color: var(--h-text-3); }
 
 /* Phone: one row per stop, in date order. The list is the real content; the
    SVG beside it only draws the lines. */
-.h-map-v { flex: 1 1 100%; min-width: 0; position: relative; min-height: 564px; font-size: 14px; }
-.h-map-v svg { position: absolute; left: 0; top: 0; width: 92px; height: 564px; }
+.h-map-v { flex: 1 1 100%; min-width: 0; position: relative; min-height: 620px; font-size: 14px; }
+.h-map-v svg { position: absolute; left: 0; top: 0; width: 92px; height: 620px; }
 .h-stops { list-style: none; margin: 0; padding: 0 0 0 104px; line-height: 1.35; color: var(--h-text-3); }
 .h-stops li { height: 56px; padding-top: 9px; box-sizing: border-box; }
 .h-stops b { color: var(--h-text); }
@@ -222,11 +194,10 @@ body[data-page='home'] .h-btn--ghost:hover { border-color: var(--h-text-3); }
 .h-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 32px; color: var(--h-text-2); }
 .h-facts p { margin: 0; text-wrap: pretty; }
 .h-facts b { color: var(--h-text); }
-.h-facts .h-prompt { font-size: 16px; line-height: 1.5; }
 @media (min-width: 600px) { .h-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .h-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .h-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .h-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 24px 0 40px; border-top: 1px solid var(--h-track); font-size: 15px; color: var(--h-text-3); }
 .h-foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 body[data-page='home'] .h-foot nav a { color: var(--h-text-2); }
-.h-foot .h-prompt { border: 0; padding: 0; font-size: 15px; }
+.h-foot p { margin: 0; }
