@@ -1,212 +1,73 @@
-/* Résumé page.
+/* Résumé page — v4, the homepage's dark desk.
    Deliberately the quietest room on the site: a recruiter is scanning, not
-   exploring, so the only expressive element is the live status strip — the
-   claim "I run production infrastructure" answered by the cluster itself.
-   Everything else is type, rules and space, reusing base.css primitives. */
+   exploring. Type, rules and space; the one expressive element is the live
+   reading from the rack, styled like the homepage's homelab card line. */
 
-.rs-head {
-  padding: var(--sp-10) 0 var(--sp-8);
-  border-bottom: 1px solid var(--line);
-}
-
+.rs-head { padding: clamp(16px, 4vw, 48px) 0 clamp(32px, 5vw, 48px); }
 .rs-head__name {
   font-family: var(--font-display);
-  font-size: var(--fs-6);
-  line-height: var(--lh-tight);
-  letter-spacing: -0.03em;
-  margin: var(--sp-3) 0 var(--sp-4);
+  font-size: clamp(40px, 7vw, 72px); line-height: 1.02; letter-spacing: -0.03em;
+  margin: 0 0 16px;
 }
+.rs-head__role { font-size: clamp(18px, 2vw, 22px); color: var(--text-2); max-width: 32em; line-height: 1.4; margin: 0 0 16px; }
+.rs-head__role b, .rs-head__role strong { color: var(--text-1); }
+.rs-head__meta { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; color: var(--text-3); margin: 0 0 28px; }
+.rs-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.rs-head__role {
-  font-size: var(--fs-3);
-  color: var(--text-2);
-  max-width: 46ch;
-  line-height: var(--lh-snug);
-  margin: 0 0 var(--sp-5);
-}
-
-.rs-head__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-0);
-  color: var(--text-3);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 0 0 var(--sp-6);
-}
-
-.rs-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
-
-/* --- signature: the live strip ------------------------------------------ */
-/* The numbers here are read from the same feed as the dashboard, so the
-   infrastructure claims below are auditable while you read them. */
+/* --- the live reading ---------------------------------------------------- */
+/* Read from the same feed as the dashboard, so the infrastructure claims
+   below are auditable while you read them. */
 .rs-live {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--sp-2) var(--sp-5);
-  margin-top: var(--sp-7);
-  padding: var(--sp-4) var(--sp-5);
-  border: 1px solid var(--accent-dim);
-  border-radius: var(--r-2);
-  background: var(--accent-wash);
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 24px;
+  margin-top: 32px; padding: 18px 22px;
+  background: var(--bg-2); border-radius: 6px;
+  border-left: 4px solid var(--line-homelab);
 }
-
-.rs-live__label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-0);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
-.rs-live__v {
-  font-family: var(--font-display);
-  font-size: var(--fs-3);
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.rs-live__k {
-  font-family: var(--font-mono);
-  font-size: var(--fs-0);
-  color: var(--text-3);
-  margin-left: var(--sp-1);
-}
+.rs-live__label { font-size: 15px; color: var(--text-3); display: inline-flex; align-items: center; gap: 8px; }
+.rs-live__v { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.rs-live__k { font-size: 15px; color: var(--text-3); margin-left: 6px; }
+.rs-live__note { flex-basis: 100%; font-size: 14px; color: var(--text-3); }
 
 /* --- sections ------------------------------------------------------------ */
-.rs-section { padding: var(--sp-8) 0; border-bottom: 1px solid var(--line); }
-.rs-section:last-of-type { border-bottom: 0; }
+.rs-section { padding: clamp(32px, 5vw, 48px) 0; border-top: 1px solid var(--line); }
+.rs-section__title { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--text-1); margin: 0 0 20px; }
+.rs-summary { font-size: 18px; line-height: 1.6; color: var(--text-2); max-width: 40em; margin: 0; }
+.rs-summary b, .rs-summary strong { color: var(--text-1); }
 
-.rs-section__title {
-  font-family: var(--font-mono);
-  font-size: var(--fs-0);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--text-3);
-  margin: 0 0 var(--sp-5);
-}
-
-.rs-summary {
-  font-size: var(--fs-2);
-  line-height: var(--lh-body);
-  color: var(--text-2);
-  max-width: 68ch;
-  margin: 0;
-}
-
-/* --- work entries -------------------------------------------------------- */
-.rs-entry { padding: var(--sp-5) 0; border-top: 1px solid var(--line); }
+/* --- entries ------------------------------------------------------------- */
+.rs-entry { padding: 24px 0; border-top: 1px solid var(--line); }
 .rs-entry:first-of-type { border-top: 0; padding-top: 0; }
-
-.rs-entry__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--sp-2) var(--sp-4);
-  margin-bottom: var(--sp-2);
-}
-
-.rs-entry__title {
-  font-family: var(--font-display);
-  font-size: var(--fs-3);
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
+.rs-entry__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+.rs-entry__title { font-family: var(--font-display); font-size: 20px; line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
 .rs-entry__title a { color: var(--text-1); text-decoration: none; }
-.rs-entry__title a:hover { color: var(--accent); }
-
-.rs-entry__kind {
-  font-family: var(--font-mono);
-  font-size: var(--fs-0);
-  color: var(--text-3);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-.rs-entry__bullets { margin: var(--sp-3) 0 var(--sp-4); padding-left: 0; list-style: none; max-width: 74ch; }
-
-.rs-entry__bullets li {
-  position: relative;
-  padding-left: var(--sp-5);
-  margin-bottom: var(--sp-2);
-  color: var(--text-2);
-  line-height: var(--lh-body);
-}
-
-/* A hairline, not a bullet glyph: these are outcomes, not an unordered pile. */
-.rs-entry__bullets li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.72em;
-  width: var(--sp-3);
-  height: 1px;
-  background: var(--accent-strong);
-}
-
-.rs-entry__bullets b { color: var(--text-1); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-.rs-entry__stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
+.rs-entry__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rs-entry__sub { font-family: var(--font-sans); font-size: 15px; color: var(--text-3); font-weight: 400; }
+.rs-entry__kind { font-size: 15px; color: var(--text-3); white-space: nowrap; }
+.rs-entry__bullets { margin: 12px 0 16px; padding-left: 0; list-style: none; max-width: 44em; }
+.rs-entry__bullets li { position: relative; padding-left: 22px; margin-bottom: 8px; color: var(--text-2); line-height: 1.6; }
+/* A short bar, not a bullet glyph: these are outcomes, not an unordered pile. */
+.rs-entry__bullets li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 10px; height: 3px; border-radius: 2px; background: var(--text-4); }
+.rs-entry__bullets b { color: var(--text-1); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rs-entry__bullets a { color: var(--accent); text-underline-offset: 3px; }
+.rs-entry__bullets code { font-size: 0.88em; color: var(--text-1); background: var(--bg-2); padding: 1px 5px; border-radius: 4px; }
+.rs-entry__stack { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.rs-entry__stack .chip { font-size: 13px; padding: 3px 10px; }
+.rs-entry__stack .chip a { color: inherit; text-decoration: none; }
+.rs-entry__stack .chip a:hover { color: #fff; }
 
 /* --- skills -------------------------------------------------------------- */
-.rs-skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--sp-5) var(--sp-6);
-}
-
-.rs-skills__k {
-  font-family: var(--font-mono);
-  font-size: var(--fs-0);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin: 0 0 var(--sp-2);
-}
-
-.rs-skills__v { color: var(--text-2); line-height: var(--lh-body); margin: 0; }
+.rs-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px 32px; }
+.rs-skills__k { font-weight: 700; font-size: 16px; color: var(--text-1); margin: 0 0 4px; }
+.rs-skills__v { color: var(--text-2); line-height: 1.6; margin: 0; }
 
 /* --- education ----------------------------------------------------------- */
-.rs-edu { display: grid; gap: var(--sp-4); }
-
-.rs-edu__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--sp-2) var(--sp-4);
-}
-
+.rs-edu { display: grid; gap: 16px; }
+.rs-edu__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .rs-edu__what { color: var(--text-1); margin: 0; }
-.rs-edu__when { font-family: var(--font-mono); font-size: var(--fs-0); color: var(--text-3); white-space: nowrap; }
+.rs-edu__when { font-size: 15px; color: var(--text-3); white-space: nowrap; }
+.rs-edu__note { margin: 8px 0 0; color: var(--text-2); font-size: 15px; line-height: 1.6; }
 
 @media (max-width: 600px) {
-  .rs-head { padding-top: var(--sp-7); }
   .rs-entry__head { flex-direction: column; }
 }
-
-/* Coursework line under the degree, and the "(student startup)" qualifier. */
-.rs-edu__note { margin: var(--sp-2) 0 0; color: var(--text-2); font-size: var(--fs-1); line-height: var(--lh-body); }
-.rs-entry__sub { font-family: var(--font-sans); font-size: var(--fs-1); color: var(--text-3); font-weight: 400; }
-.rs-entry__bullets a { color: var(--accent); text-underline-offset: 2px; }
-.rs-entry__bullets code { font-family: var(--font-mono); font-size: 0.9em; color: var(--text-1); }
-/* A repo link inside a chip should look like the chip, not a raw link. */
-.rs-entry__stack .chip a { color: inherit; text-decoration: none; }
-.rs-entry__stack .chip a:hover { color: var(--accent); }
-.rs-live__note { flex-basis: 100%; font-size: var(--fs-0); font-family: var(--font-mono); color: var(--warn); }

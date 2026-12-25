@@ -141,6 +141,14 @@ describe('index.html static content', () => {
     // The SVG drawings are decoration; the <ol> is what screen readers get.
     assert.ok(/<ol class="h-stops"/.test(html), 'stop list missing');
     assert.ok(!/<svg viewBox="0 0 640 420"(?![^>]*aria-hidden="true")/.test(html), 'map drawing must be aria-hidden');
+    // The phone map draws one dot per listed stop, plus the "now" interchange.
+    const stops = html.match(/<ol class="h-stops"[\s\S]*?<\/ol>/)[0].match(/<li /g).length;
+    const phoneMap = html.match(/<svg viewBox="0 0 92 [\s\S]*?<\/svg>/)[0];
+    assert.equal(phoneMap.match(/<circle /g).length, stops - 1, 'phone map dots must match the stop list');
+  });
+
+  it('ships no unfilled copy placeholders', () => {
+    assert.ok(!/✎|Your words|goes here/i.test(html), 'a placeholder is still on the homepage');
   });
 });
 

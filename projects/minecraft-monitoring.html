@@ -15,16 +15,17 @@
   <meta name="twitter:title" content="Minecraft Monitoring — Case Study · Eugene Vincent">
   <meta name="twitter:description" content="A PaperMC server wired into the cluster's observability: JMX + RCON exporters, Prometheus, three Grafana dashboards and a 12-command Discord ChatOps bot.">
   <meta name="twitter:image" content="https://chai-homelab.com/og/card.jpg">
-  <meta name="theme-color" content="#07070b">
+  <meta name="theme-color" content="#1c1b19">
   <link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
-  <link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/pages/case-study.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-page="projects">
+<body data-page="projects" style="--proj: var(--line-homelab)">
   <svg class="icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path>
   <path d="M7 17 17 7"></path></symbol><symbol id="i-bar-chart-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
   <path d="M18 17V9"></path>
@@ -92,14 +93,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-nav" data-nav>
     <nav class="container site-nav__inner" aria-label="Primary">
-      <a class="site-nav__brand" href="../index.html">EV</a>
+      <a class="site-nav__brand" href="../index.html">eugene vincent</a>
       <div class="site-nav__links">
-        <a class="nav-link" href="../index.html">Home</a>
-        <a class="nav-link" href="../projects.html" aria-current="page">Projects</a>
-        <a class="nav-link" href="../dashboard.html">Dashboard</a>
-        <a class="nav-link" href="../resume.html">Resume</a>
-        <a class="nav-link" href="../contact.html">Contact</a>
-        <button class="nav-link nav-cmd" data-palette-open aria-label="Open command palette (Ctrl+K)"><span class="nav-cmd__label">Search</span><kbd class="mono">Ctrl K</kbd></button>
+        <a class="nav-link" href="../projects.html" aria-current="page">work</a>
+        <a class="nav-link" href="../resume.html">résumé</a>
+        <a class="nav-link" href="../dashboard.html">homelab</a>
+        <a class="nav-link" href="../contact.html">say hi</a>
       </div>
     </nav>
   </header>
@@ -108,6 +107,7 @@
       <a href="../projects.html">Projects</a><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span>Minecraft Monitoring</span>
     </nav>
     <header class="cs-hero">
+      <div class="cs-hero__text">
       <div class="cs-hero__cat"><span class="kicker" style="margin:0"><svg class="ico" aria-hidden="true"><use href="#i-activity"></use></svg>IoT · Game server</span></div>
       <h1 class="cs-hero__title">Minecraft Monitoring</h1>
       <p class="cs-hero__thesis">A game server treated like production — <b data-live-uptime>95.2%</b> uptime, predictive alerts, and a 12-command Discord ChatOps bot. The live stats on this site come from here.</p>
@@ -124,6 +124,8 @@
         <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-prometheus"></use></svg>Prometheus</li>
         <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-grafana"></use></svg>Grafana</li>
       </ul>
+      </div>
+      <div class="pmedia"><img src="../img/projects/minecraft-monitoring/card.svg" width="720" height="480" decoding="async" alt="The Discord bot’s twelve slash commands; three of them ask a local language model"></div>
     </header>
     <section class="cs-section" aria-labelledby="cs-problem-h">
       <span class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>The problem</span>
@@ -138,7 +140,7 @@
       <span class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-network"></use></svg>Architecture</span>
       <h2 class="cs-section__title" id="cs-arch-h">Export, scrape, dashboard, control, publish</h2>
       <p class="cs-prose">JMX and RCON expose the server’s internals; Prometheus scrapes them; three Grafana dashboards visualise; a Discord bot alerts and controls; and a cron publishes a JSON snapshot for this site to read.</p>
-      <div class="arch-map reveal" role="img" aria-label="Layered architecture: PaperMC game server, JMX and RCON exporters, Prometheus scraping, three Grafana dashboards, a Discord control bot, and a published JSON snapshot feeding the website.">
+      <div class="arch-map" role="img" aria-label="Layered architecture: PaperMC game server, JMX and RCON exporters, Prometheus scraping, three Grafana dashboards, a Discord control bot, and a published JSON snapshot feeding the website.">
         <div class="arch-layer"><span class="arch-layer__label">Game</span><div class="arch-layer__nodes"><span class="arch-node">PaperMC</span></div></div>
         <div class="arch-layer"><span class="arch-layer__label">Exporters</span><div class="arch-layer__nodes"><span class="arch-node">JMX metrics</span><span class="arch-node">RCON control</span></div></div>
         <div class="arch-layer"><span class="arch-layer__label">Signals</span><div class="arch-layer__nodes"><span class="arch-node"><svg class="ico" aria-hidden="true"><use href="#i-prometheus"></use></svg>Prometheus</span></div></div>
@@ -146,6 +148,10 @@
         <div class="arch-layer"><span class="arch-layer__label">Ops</span><div class="arch-layer__nodes"><span class="arch-node"><svg class="ico" aria-hidden="true"><use href="#i-discord"></use></svg>Discord bot (12 cmds)</span><span class="arch-node">TPS-drop alerts</span></div></div>
         <div class="arch-layer"><span class="arch-layer__label">Publish</span><div class="arch-layer__nodes"><span class="arch-node">cron → JSON</span><span class="arch-node">this site’s live strip</span></div></div>
       </div>
+      <figure class="cs-figure">
+        <picture><source srcset="../img/projects/minecraft-monitoring/grafana-server.webp" type="image/webp"><img src="../img/projects/minecraft-monitoring/grafana-server.jpg" width="1400" height="771" loading="lazy" decoding="async" alt="Grafana panels for the Minecraft server: tick rate, Paper tick rate, play time and score over an hour"></picture>
+        <figcaption>The server dashboard in Grafana. Tick rate holds at 20, the game’s maximum. Player names are blurred.</figcaption>
+      </figure>
     </section>
     <section class="cs-section" aria-labelledby="cs-dec-h">
       <span class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"></use></svg>Key decisions</span>
@@ -176,28 +182,22 @@
   </main>
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© 2026 Eugene Vincent</p>
-      <nav class="footer__links" aria-label="Profiles and contact">
-        <a href="https://github.com/evince55" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
-        <a href="mailto:eugene.vince55@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>eugene.vince55@gmail.com</a>
+      <nav class="footer__links" aria-label="Elsewhere">
+        <a href="https://github.com/evince55" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener">LinkedIn</a>
+        <a href="../resume.html">Résumé</a>
+        <a href="../contact.html">Email me</a>
       </nav>
+      <p>© 2026 Eugene Vincent</p>
     </div>
   </footer>
   <div id="palette-root"></div>
   <script type="module">import '../js/palette.js';</script>
   <script type="module">
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-      import('../js/motion.js').then((m) => m.initPageMotion()).catch(() => {});
-    }
-  </script>
-  <script type="module">
-    import { initScrollReveal } from '../js/scroll-reveal.js';
     import { initHomeLive } from '../js/home-live.js';
     // uptime on this page is read from the same live feed as the dashboard,
     // so the number can never drift from what the cluster actually reports
     window.__liveReady = initHomeLive();
-    initScrollReveal();
   </script>
   <script type="module" src="/js/pwa.js?v=19"></script>
 </body>

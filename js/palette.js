@@ -3,7 +3,7 @@
 // Pure parts (PALETTE_COMMANDS, filterCommands) are unit-tested in tests/palette.mjs;
 // DOM code only runs in the browser (guarded), so Node can import this module safely.
 
-const HOMELAB_EPOCH = Date.UTC(2024, 0, 15); // first k3s node went live
+const HOMELAB_EPOCH = Date.UTC(2026, 4, 24); // cluster up, same date as the homepage map
 
 export const PALETTE_COMMANDS = [
   { id: 'go-home', label: 'Go to Home', hint: 'nav', keywords: ['index', 'start'], run: (ctx) => ctx.navigate('/') },
@@ -23,7 +23,7 @@ export const PALETTE_COMMANDS = [
   { id: 'whoami', label: 'whoami', hint: 'fun', keywords: ['about', 'eugene'], run: (ctx) => ctx.print('eugene — full-stack engineer, runs production-grade infra at home') },
   { id: 'uptime', label: 'uptime', hint: 'fun', keywords: ['homelab', 'days'], run: (ctx) => {
     const days = Math.floor((Date.now() - HOMELAB_EPOCH) / 86400000);
-    ctx.print(`homelab project: day ${days} (k3s · Istio · Prometheus — rebooted more than once, monitored the whole time)`);
+    ctx.print(`homelab project: day ${days} (k3s · Traefik · Prometheus — rebooted more than once, monitored the whole time)`);
   } },
   { id: 'hire-me', label: 'sudo hire-me', hint: 'fun', keywords: ['job', 'recruit', 'contact'], run: (ctx) => ctx.navigate('/contact.html') },
   { id: 'coffee', label: 'brew coffee', hint: 'fun', keywords: ['break', '418'], run: (ctx) => ctx.print('418 I\'m a teapot — but the cluster never sleeps') }

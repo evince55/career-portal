@@ -1,7 +1,7 @@
 # Career Portal — chai-homelab.com
 
 Eugene Vincent's portfolio: a content-first, recruiter-friendly site with a live homelab
-dashboard, built as a vanilla JS + CSS PWA with no runtime dependencies. Redesigned 2026-07 (v2).
+dashboard, built as a vanilla JS + CSS PWA with no runtime dependencies. Redesigned 2026-12 (v4).
 
 ## Quick Start
 
@@ -24,9 +24,8 @@ Cloudflare Pages (auto-deploy on push to master)
   │
 ├── Pages: index, projects (+9 case studies), dashboard, resume, contact, offline, 404
 ├── Design system: css/tokens.css (AA contrast, test-enforced) + css/base.css + css/pages/*
-├── PWA service worker (career-portal-v24): network-first pages, cache-first assets
-├── Self-hosted fonts (Space Grotesk, JetBrains Mono — variable woff2)
-├── Lazy Three.js hero (vendored, bails out on reduced-motion/saveData/mobile/no-WebGL)
+├── PWA service worker (career-portal-v29): network-first pages, cache-first assets
+├── Self-hosted fonts (Bricolage Grotesque, Instrument Sans, JetBrains Mono; woff2)
 └── Cloudflare Pages Functions: /api/stats (KV) and /api/contact (Resend / mailto: fallback)
 ```
 
@@ -63,10 +62,9 @@ Cloudflare Pages (auto-deploy on push to master)
 | `palette.js` | Ctrl+K command palette (WAI-APG combobox pattern) |
 | `project-catalog.js` | Project metadata + v2 fields (`slug`, `outcome`, `caseStudyUrl`) |
 | `home-live.js` | Landing-page live chips (3s timeout, graceful fallback) |
-| `three-hero.js` + `js/vendor/` | Lazy synthwave hero background (index only, vendored Three.js) |
-| `contact.js` | Contact page terminal + form — POSTs to `/api/contact`, falls back to mailto: |
-| `service-worker.js` | PWA cache `career-portal-v24` |
-| `pwa.js`, `performance.js`, `scroll-reveal.js`, `utils/helpers.js` | registration, timing metrics, reveal-on-scroll, shared utils |
+| `contact.js` | Contact form — POSTs to `/api/contact`, falls back to mailto: |
+| `service-worker.js` | PWA cache `career-portal-v29` |
+| `pwa.js`, `performance.js`, `utils/helpers.js` | registration, timing metrics, shared utils |
 
 ## Cloudflare Pages Functions
 
@@ -89,7 +87,7 @@ See [AGENTS.md](AGENTS.md) for the full list. Headlines:
 
 - **No build step** — files are copied as-is. Do not add a bundler or transpiler.
 - **Tests use native `node --test`** — no mocha/jest. Tests run in pure Node.
-- **Service worker cache name** is `career-portal-v24` — bump it and `ASSETS_TO_CACHE`
+- **Service worker cache name** is `career-portal-v29` — bump it and `ASSETS_TO_CACHE`
   whenever cached assets change (`tests/site-integrity.mjs` enforces file parity).
 - **Fonts are self-hosted** — no Google Fonts CDN; don't reintroduce render-blocking font CSS.
 - **robots.txt must stay `Allow: /`** — it was accidentally `Disallow: /` until v2.

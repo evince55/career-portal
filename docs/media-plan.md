@@ -93,8 +93,9 @@ with `width:100%; height:auto`.
   0.820 (drift 0.033, inside its own 0.05 tolerance). The headline chart uses the published 0.820. The
   plateau chart uses the retrained 0.853 as its baseline, as the source does. Both come from the sources;
   they're different runs.
-- Fonts: inside an `<img>`, SVGs can't load the site's web fonts, so the system UI / monospace stacks
-  render. If the redesign wants Space Grotesk in the charts, inline the SVG markup instead.
+- Fonts: inside an `<img>`, SVGs can't load the site's web fonts, so the generator embeds a small subset
+  (`scripts/chart-fonts/`) in each file. Every project also has a picture for its card and case-study
+  header: a real screenshot, or `img/projects/<slug>/card.svg` from the same generator.
 
 ---
 

@@ -4,27 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Aria — Case Study · Eugene Vincent</title>
-  <meta name="description" content="A free, open-source iPhone music player for music you own: real-time 10-band EQ with AutoEQ, plain-language library search, 475 tests, zero dependencies.">
+  <meta name="description" content="A free, open-source iPhone music player for music you own: real-time 10-band EQ with AutoEQ, plain-language library search, 466 tests, zero dependencies.">
   <link rel="canonical" href="https://chai-homelab.com/projects/aria">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://chai-homelab.com/projects/aria">
   <meta property="og:title" content="Aria — Case Study · Eugene Vincent">
-  <meta property="og:description" content="A free, open-source iPhone music player for music you own: real-time 10-band EQ with AutoEQ, plain-language library search, 475 tests, zero dependencies.">
+  <meta property="og:description" content="A free, open-source iPhone music player for music you own: real-time 10-band EQ with AutoEQ, plain-language library search, 466 tests, zero dependencies.">
   <meta property="og:image" content="https://chai-homelab.com/og/card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aria — Case Study · Eugene Vincent">
-  <meta name="twitter:description" content="A free, open-source iPhone music player for music you own: real-time 10-band EQ with AutoEQ, plain-language library search, 475 tests, zero dependencies.">
+  <meta name="twitter:description" content="A free, open-source iPhone music player for music you own: real-time 10-band EQ with AutoEQ, plain-language library search, 466 tests, zero dependencies.">
   <meta name="twitter:image" content="https://chai-homelab.com/og/card.jpg">
-  <meta name="theme-color" content="#07070b">
+  <meta name="theme-color" content="#1c1b19">
   <link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
-  <link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/pages/case-study.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-page="projects">
+<body data-page="projects" style="--proj: var(--line-aria)">
   <svg class="icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path>
   <path d="M7 17 17 7"></path></symbol><symbol id="i-bar-chart-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
   <path d="M18 17V9"></path>
@@ -92,14 +93,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-nav" data-nav>
     <nav class="container site-nav__inner" aria-label="Primary">
-      <a class="site-nav__brand" href="../index.html">EV</a>
+      <a class="site-nav__brand" href="../index.html">eugene vincent</a>
       <div class="site-nav__links">
-        <a class="nav-link" href="../index.html">Home</a>
-        <a class="nav-link" href="../projects.html" aria-current="page">Projects</a>
-        <a class="nav-link" href="../dashboard.html">Dashboard</a>
-        <a class="nav-link" href="../resume.html">Resume</a>
-        <a class="nav-link" href="../contact.html">Contact</a>
-        <button class="nav-link nav-cmd" data-palette-open aria-label="Open command palette (Ctrl+K)"><span class="nav-cmd__label">Search</span><kbd class="mono">Ctrl K</kbd></button>
+        <a class="nav-link" href="../projects.html" aria-current="page">work</a>
+        <a class="nav-link" href="../resume.html">résumé</a>
+        <a class="nav-link" href="../dashboard.html">homelab</a>
+        <a class="nav-link" href="../contact.html">say hi</a>
       </div>
     </nav>
   </header>
@@ -108,16 +107,18 @@
       <a href="../projects.html">Projects</a><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span>Aria</span>
     </nav>
     <header class="cs-hero">
+      <div class="cs-hero__text">
       <div class="cs-hero__cat"><span class="kicker" style="margin:0">iOS · SwiftUI · Open source</span></div>
       <h1 class="cs-hero__title">Aria</h1>
-      <p class="cs-hero__thesis">A free, open-source iPhone music player for music you already own — a real-time <b>10-band parametric EQ</b> with AutoEQ headphone profiles, plain-language library search, <b>475 tests</b>, and zero third-party dependencies.</p>
+      <p class="cs-hero__thesis">A free, open-source iPhone music player for music you already own — a real-time <b>10-band parametric EQ</b> with AutoEQ headphone profiles, plain-language library search, <b>466 tests</b>, and zero third-party dependencies.</p>
       <div class="cs-hero__stats">
-        <div class="cs-hstat"><span class="cs-hstat__v">475</span><span class="cs-hstat__l">iOS tests</span></div>
-        <div class="cs-hstat"><span class="cs-hstat__v">121</span><span class="cs-hstat__l">backend tests</span></div>
+        <div class="cs-hstat"><span class="cs-hstat__v">466</span><span class="cs-hstat__l">iOS tests</span></div>
+        <div class="cs-hstat"><span class="cs-hstat__v">164</span><span class="cs-hstat__l">backend tests</span></div>
         <div class="cs-hstat"><span class="cs-hstat__v">0</span><span class="cs-hstat__l">third-party deps</span></div>
       </div>
       <div class="cs-hero__links">
         <a class="btn btn--primary" href="https://youtu.be/6-EzJsHOPM0" rel="noopener">Watch the 2-minute demo</a>
+        <a class="btn btn--ghost" href="../demos/eq/">Try the EQ in your browser</a>
         <a class="btn btn--ghost" href="https://github.com/evince55/Aria" rel="noopener">Source on GitHub</a>
       </div>
       <ul class="cs-hero__stack" aria-label="Stack">
@@ -128,6 +129,8 @@
         <li class="chip">FastAPI</li>
         <li class="chip">SQLite + sqlite-vec</li>
       </ul>
+      </div>
+      <div class="pmedia pmedia--phones"><picture><source srcset="../img/projects/aria/aria-02-player.webp" type="image/webp"><img src="../img/projects/aria/aria-02-player.jpg" width="644" height="1400" decoding="async" alt="Aria’s now-playing screen"></picture><picture><source srcset="../img/projects/aria/aria-03-eq.webp" type="image/webp"><img src="../img/projects/aria/aria-03-eq.jpg" width="644" height="1400" decoding="async" alt="Aria’s 10-band equalizer with the Bass Boost preset"></picture></div>
     </header>
 
     <section class="cs-section" aria-labelledby="cs-problem-h">
@@ -142,18 +145,27 @@
           <li><strong>Works fully offline with no account</strong> — the server is optional.</li>
         </ul>
       </div>
+      <figure class="cs-figure">
+        <div class="cs-phones">
+          <picture><source srcset="../img/projects/aria/aria-01-library.webp" type="image/webp"><img src="../img/projects/aria/aria-01-library.jpg" width="644" height="1400" loading="lazy" decoding="async" alt="Aria’s library: offline tracks with their size, length and format"></picture>
+          <picture><source srcset="../img/projects/aria/aria-02-player.webp" type="image/webp"><img src="../img/projects/aria/aria-02-player.jpg" width="644" height="1400" loading="lazy" decoding="async" alt="Aria’s now-playing screen with the scrubber and playback controls"></picture>
+          <picture><source srcset="../img/projects/aria/aria-03-eq.webp" type="image/webp"><img src="../img/projects/aria/aria-03-eq.jpg" width="644" height="1400" loading="lazy" decoding="async" alt="Aria’s equalizer: ten faders from 32 Hz to 16 kHz with the Bass Boost preset applied"></picture>
+          <picture><source srcset="../img/projects/aria/aria-04-autoeq.webp" type="image/webp"><img src="../img/projects/aria/aria-04-autoeq.jpg" width="644" height="1400" loading="lazy" decoding="async" alt="Searching Aria’s headphone profiles for Sennheiser HD models, each with its measurement source"></picture>
+        </div>
+        <figcaption>Library, player, equalizer and headphone profiles.</figcaption>
+      </figure>
     </section>
 
     <section class="cs-section" aria-labelledby="cs-arch-h">
       <span class="kicker">Architecture</span>
       <h2 class="cs-section__title" id="cs-arch-h">Managers, a real-time EQ tap, and an optional server</h2>
-      <p class="cs-prose">SwiftUI views observe <code>@MainActor</code> managers injected through the environment. Every track plays through one AVPlayer, with an <code>MTAudioProcessingTap</code> hosting Apple’s 10-band EQ unit in the audio path, so the equalizer applies instantly and seeking stays native. An optional, self-hostable Python server adds streaming, offline downloads, and plain-language search — and Aria also connects to Navidrome or any Subsonic server people already run.</p>
-      <div class="arch-map reveal" role="img" aria-label="Layered architecture: SwiftUI views, MainActor managers, a single AVPlayer with a real-time audio tap hosting the 10-band EQ, a local library importer, and an optional FastAPI server with hybrid search, or a Subsonic server.">
+      <p class="cs-prose">SwiftUI views observe <code>@MainActor</code> managers injected through the environment. Every track plays through one AVPlayer, with an <code>MTAudioProcessingTap</code> hosting Apple’s 10-band EQ unit in the audio path, so the equalizer applies instantly and seeking stays native. An optional, self-hostable Python server adds streaming, offline downloads, and plain-language search.</p>
+      <div class="arch-map" role="img" aria-label="Layered architecture: SwiftUI views, MainActor managers, a single AVPlayer with a real-time audio tap hosting the 10-band EQ, a local library importer, and an optional FastAPI server with hybrid search.">
         <div class="arch-layer"><span class="arch-layer__label">UI</span><div class="arch-layer__nodes"><span class="arch-node">SwiftUI views</span><span class="arch-node">glass tab bar</span></div></div>
         <div class="arch-layer"><span class="arch-layer__label">State</span><div class="arch-layer__nodes"><span class="arch-node">PlayerManager</span><span class="arch-node">LocalLibraryManager</span><span class="arch-node">EQController</span></div></div>
         <div class="arch-layer"><span class="arch-layer__label">Audio</span><div class="arch-layer__nodes"><span class="arch-node">AVPlayer</span><span class="arch-node">MTAudioProcessingTap + 10-band EQ</span><span class="arch-node">AutoEQ profiles</span></div></div>
         <div class="arch-layer"><span class="arch-layer__label">Library</span><div class="arch-layer__nodes"><span class="arch-node">Files import + metadata</span><span class="arch-node">FLAC/ALAC/MP3/AAC/AIFF/WAV</span><span class="arch-node">smart playlists · M3U</span></div></div>
-        <div class="arch-layer"><span class="arch-layer__label">Server</span><div class="arch-layer__nodes"><span class="arch-node">FastAPI · Docker Compose</span><span class="arch-node">BM25 + sqlite-vec search</span><span class="arch-node">or Subsonic / Navidrome</span></div></div>
+        <div class="arch-layer"><span class="arch-layer__label">Server</span><div class="arch-layer__nodes"><span class="arch-node">FastAPI · Docker Compose</span><span class="arch-node">BM25 + sqlite-vec search</span></div></div>
       </div>
     </section>
 
@@ -163,7 +175,7 @@
       <div class="cs-decisions">
         <article class="cs-decision"><p class="cs-decision__k">Decision</p><h3 class="cs-decision__choice">One real-time audio tap</h3><p class="cs-decision__vs">over <b>a second playback engine</b></p><p class="cs-decision__why">The first EQ downloaded each song and replayed it through AVAudioEngine — slow and fragile. An <code>MTAudioProcessingTap</code> on the normal player made the EQ apply instantly, kept seeking native, and deleted about half of the player code.</p></article>
         <article class="cs-decision"><p class="cs-decision__k">Decision</p><h3 class="cs-decision__choice">Hybrid keyword + semantic search</h3><p class="cs-decision__vs">over <b>embeddings alone</b></p><p class="cs-decision__why">“Ask Your Library” ranks with BM25 and sqlite-vec together and falls back to keyword-only when the embedding service is down, so search degrades instead of failing. The index is private by default: per-device, no search terms in logs, and a one-request wipe.</p></article>
-        <article class="cs-decision"><p class="cs-decision__k">Decision</p><h3 class="cs-decision__choice">Free and self-hostable</h3><p class="cs-decision__vs">over <b>a paid unlock</b></p><p class="cs-decision__why">Every feature is included. The server is one Docker Compose command, and Aria also speaks to the Subsonic servers people already run, so nobody has to adopt my backend to use it.</p></article>
+        <article class="cs-decision"><p class="cs-decision__k">Decision</p><h3 class="cs-decision__choice">Free and self-hostable</h3><p class="cs-decision__vs">over <b>a paid unlock</b></p><p class="cs-decision__why">Every feature is included. The server is optional and starts with one Docker Compose command, so anyone can run their own copy of the whole thing.</p></article>
         <article class="cs-decision"><p class="cs-decision__k">Decision</p><h3 class="cs-decision__choice">Zero third-party dependencies</h3><p class="cs-decision__vs">over <b>Swift Package Manager libraries</b></p><p class="cs-decision__why">Everything sits on AVFoundation and SwiftUI, so there’s no supply chain to audit and nothing breaks on an iOS update.</p></article>
       </div>
     </section>
@@ -181,8 +193,8 @@
       <span class="kicker">Measured outcomes</span>
       <h2 class="cs-section__title" id="cs-out-h">The results</h2>
       <div class="cs-outcomes">
-        <div class="cs-outcome"><span class="cs-outcome__v">475</span><span class="cs-outcome__l">iOS tests</span><span class="cs-outcome__sub">XCTest</span></div>
-        <div class="cs-outcome"><span class="cs-outcome__v">121</span><span class="cs-outcome__l">Backend tests</span><span class="cs-outcome__sub">pytest</span></div>
+        <div class="cs-outcome"><span class="cs-outcome__v">466</span><span class="cs-outcome__l">iOS tests</span><span class="cs-outcome__sub">XCTest</span></div>
+        <div class="cs-outcome"><span class="cs-outcome__v">164</span><span class="cs-outcome__l">Backend tests</span><span class="cs-outcome__sub">pytest</span></div>
         <div class="cs-outcome"><span class="cs-outcome__v">85+</span><span class="cs-outcome__l">Merged pull requests</span><span class="cs-outcome__sub">240+ commits in six months</span></div>
         <div class="cs-outcome"><span class="cs-outcome__v">0</span><span class="cs-outcome__l">Dependencies</span></div>
         <div class="cs-outcome"><span class="cs-outcome__v">6</span><span class="cs-outcome__l">Local formats</span></div>
@@ -199,22 +211,17 @@
   </main>
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© 2026 Eugene Vincent</p>
-      <nav class="footer__links" aria-label="Profiles and contact">
-        <a href="https://github.com/evince55" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
-        <a href="mailto:eugene.vince55@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>eugene.vince55@gmail.com</a>
+      <nav class="footer__links" aria-label="Elsewhere">
+        <a href="https://github.com/evince55" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/eugenevincent" rel="noopener">LinkedIn</a>
+        <a href="../resume.html">Résumé</a>
+        <a href="../contact.html">Email me</a>
       </nav>
+      <p>© 2026 Eugene Vincent</p>
     </div>
   </footer>
   <div id="palette-root"></div>
   <script type="module">import '../js/palette.js';</script>
-  <script type="module">
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-      import('../js/motion.js').then((m) => m.initPageMotion()).catch(() => {});
-    }
-  </script>
-  <script type="module">import { initScrollReveal } from '../js/scroll-reveal.js'; initScrollReveal();</script>
   <script type="module" src="/js/pwa.js?v=19"></script>
 </body>
 </html>

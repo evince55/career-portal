@@ -4,11 +4,11 @@
 // Every number below is copied from a cited source file; nothing is estimated.
 // If a source changes, update the numbers *and* the citation, then re-run.
 // The SVGs are static images (served via <img>), so they carry their own
-// palette rather than reading css/tokens.css: a warm dark surface that sits on
-// the redesign's dark "desk", validated with the dataviz palette checker
-// (two series: #e76624 / #338ced on #15130f, all checks pass).
+// palette rather than reading css/tokens.css: the v4 card surface and text
+// ramp from css/tokens.css (keep the two in step).
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { PRESETS, graphicBands, responseDb, logFrequencies } from '../demos/eq/eq-core.js';
 
 const OUT = new URL('../img/projects/', import.meta.url);
 
@@ -53,36 +53,47 @@ const STAGES = [
 
 // --- palette & helpers -----------------------------------------------------
 const C = {
-  surface: '#15130f',
-  panel: '#1c1915',
-  line: '#2e2a24',
-  text1: '#efe9dd',
-  text2: '#b3ac9f',
-  text3: '#948d80',
-  accent: '#e0a526',
-  mute: '#5f5a52',
+  surface: '#262421',
+  panel: '#1c1b19',
+  line: '#4a4640',
+  text1: '#e6e0d6',
+  text2: '#c4bdb3',
+  text3: '#a8a199',
+  accent: '#e9a65c',
+  mute: '#8a847b',
   s1: '#e76624',
   s2: '#338ced'
 };
-const SANS = '\'Space Grotesk\', system-ui, -apple-system, \'Segoe UI\', sans-serif';
-const MONO = '\'JetBrains Mono\', ui-monospace, \'SF Mono\', monospace';
+// An SVG inside <img> can't see the page's web fonts, so each file carries its own
+// subset (scripts/chart-fonts/, basic Latin plus the punctuation used here).
+const SANS = "'Instrument Sans', system-ui, sans-serif";
+const DISPLAY = "'Bricolage Grotesque', system-ui, sans-serif";
+const face = (family, weight, file) => `@font-face{font-family:'${family}';font-weight:${weight};` +
+  `src:url(data:font/woff2;base64,${readFileSync(new URL(`chart-fonts/${file}.woff2`, import.meta.url)).toString('base64')}) format('woff2')}`;
+const FONT_CSS = [
+  face('Bricolage Grotesque', 700, 'bricolage-grotesque-700'),
+  face('Instrument Sans', 400, 'instrument-sans-400'),
+  face('Instrument Sans', 700, 'instrument-sans-700')
+].join('');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const f3 = (v) => v.toFixed(3);
 
-function text(x, y, s, { size = 16, fill = C.text1, weight = 400, anchor = 'start', mono = false } = {}) {
-  return `<text x="${x}" y="${y}" font-family="${mono ? MONO : SANS}" font-size="${size}" font-weight="${weight}"` +
+function text(x, y, s, { size = 16, fill = C.text1, weight = 400, anchor = 'start' } = {}) {
+  const display = size >= 26;
+  return `<text x="${x}" y="${y}" font-family="${display ? DISPLAY : SANS}" font-size="${size}" font-weight="${display || weight > 400 ? 700 : 400}"` +
     ` fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
 }
 
 function svg({ w, h, id, title, desc, body }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img"` +
     ` aria-labelledby="${id}-t ${id}-d">\n<title id="${id}-t">${esc(title)}</title>\n<desc id="${id}-d">${esc(desc)}</desc>\n` +
+    `<style>${FONT_CSS}</style>` +
     '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
     `<path d="M0 0L10 5L0 10z" fill="${C.text3}"/></marker>` +
     '<marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
     `<path d="M0 0L10 5L0 10z" fill="${C.accent}"/></marker></defs>\n` +
-    `<rect width="${w}" height="${h}" rx="18" fill="${C.surface}"/>\n${body}\n</svg>\n`;
+    `<rect width="${w}" height="${h}" rx="6" fill="${C.surface}"/>\n${body}\n</svg>\n`;
 }
 
 // Horizontal bar with a 4px rounded data end anchored square at the baseline.
@@ -111,15 +122,15 @@ function heldOut() {
   const out = [];
   out.push(text(48, 62, 'A 3.2 GB tuned model beats a 9.5 GB tool-tuned one', { size: 30, weight: 600 }));
   out.push(text(48, 94, 'Tool-call accuracy on the 61-task held-out set (greedy decoding). Higher is better.', { size: 17, fill: C.text2 }));
-  out.push(text(ax0, 144, 'ACCURACY · WIDE SET, n=61', { size: 12, fill: C.text3, mono: true }));
-  out.push(text(mx0, 144, 'MODEL SIZE', { size: 12, fill: C.text3, mono: true }));
+  out.push(text(ax0, 144, 'Accuracy, 61 tasks', { size: 12, fill: C.text3 }));
+  out.push(text(mx0, 144, 'Model size', { size: 12, fill: C.text3 }));
   for (const t of [0, 0.25, 0.5, 0.75, 1]) {
     out.push(`<line x1="${sx(t)}" y1="156" x2="${sx(t)}" y2="430" stroke="${C.line}" stroke-width="1"/>`);
-    out.push(text(sx(t), 452, t === 0 ? '0' : t.toFixed(2), { size: 13, fill: C.text3, anchor: 'middle', mono: true }));
+    out.push(text(sx(t), 452, t === 0 ? '0' : t.toFixed(2), { size: 13, fill: C.text3, anchor: 'middle' }));
   }
   for (const t of [0, 5, 10]) {
     out.push(`<line x1="${smx(t)}" y1="156" x2="${smx(t)}" y2="430" stroke="${C.line}" stroke-width="1"/>`);
-    out.push(text(smx(t), 452, `${t} GB`, { size: 13, fill: C.text3, anchor: 'middle', mono: true }));
+    out.push(text(smx(t), 452, `${t} GB`, { size: 13, fill: C.text3, anchor: 'middle' }));
   }
   ARMS.forEach((a, i) => {
     const y = rowY[i];
@@ -127,13 +138,13 @@ function heldOut() {
     out.push(text(48, y + 15, a.name, { size: 16, weight: a.hero ? 600 : 400 }));
     out.push(text(48, y + 34, `${a.iface} interface`, { size: 13, fill: C.text2 }));
     out.push(hbar(ax0, y, sx(a.score) - ax0, bh, fill));
-    out.push(text(sx(a.score) + 10, y + 23, f3(a.score), { size: 16, weight: a.hero ? 700 : 400, mono: true }));
+    out.push(text(sx(a.score) + 10, y + 23, f3(a.score), { size: 16, weight: a.hero ? 700 : 400 }));
     out.push(hbar(mx0, y, smx(a.gb) - mx0, bh, fill));
-    out.push(text(smx(a.gb) + 8, y + 23, `${a.gb}`, { size: 14, fill: C.text2, mono: true }));
+    out.push(text(smx(a.gb) + 8, y + 23, `${a.gb}`, { size: 14, fill: C.text2 }));
   });
   out.push(text(48, 500, '0.820 vs 0.623 at 34% of the memory (3.2 GB ÷ 9.5 GB). At each model\'s own sampling settings: 0.820 vs 0.563.',
     { size: 15, fill: C.text1 }));
-  out.push(text(48, 530, `Source: ${SRC.repro}, §3 Round 2 table.`, { size: 12, fill: C.text3, mono: true }));
+  out.push(text(48, 530, `Source: ${SRC.repro}, §3 Round 2 table.`, { size: 12, fill: C.text3 }));
   return svg({
     w, h, id: 'heldout',
     title: 'Held-out tool-call accuracy: tuned 3.2 GB Gemma-4-E2B 0.820 vs 9.5 GB Ornith-1.0-9B 0.623',
@@ -163,10 +174,10 @@ function plateau() {
     { size: 17, fill: C.text2 }));
   for (const t of [0.78, 0.82, 0.86, 0.90]) {
     out.push(`<line x1="${px0}" y1="${sy(t)}" x2="${px1}" y2="${sy(t)}" stroke="${C.line}" stroke-width="1"/>`);
-    out.push(text(px0 - 12, sy(t) + 5, t.toFixed(2), { size: 13, fill: C.text3, anchor: 'end', mono: true }));
+    out.push(text(px0 - 12, sy(t) + 5, t.toFixed(2), { size: 13, fill: C.text3, anchor: 'end' }));
   }
   for (const p of CURVE) {
-    out.push(text(sx(p.n), py1 + 26, p.n.toLocaleString('en-US'), { size: 13, fill: C.text3, anchor: 'middle', mono: true }));
+    out.push(text(sx(p.n), py1 + 26, p.n.toLocaleString('en-US'), { size: 13, fill: C.text3, anchor: 'middle' }));
   }
   out.push(text((px0 + px1) / 2, py1 + 54, 'training examples (log scale)', { size: 13, fill: C.text3, anchor: 'middle' }));
   out.push(`<line x1="${px0}" y1="${py1}" x2="${px1}" y2="${py1}" stroke="${C.text3}" stroke-width="1"/>`);
@@ -194,8 +205,8 @@ function plateau() {
   out.push(text(ex - 44, ey + 40, 'same 2,500 rows at 5.4× compute:', { size: 13, fill: C.text2, anchor: 'end' }));
   out.push(text(ex - 44, ey + 57, `${f3(EPOCH_MATCHED.greedy)} (hollow marker)`, { size: 13, fill: C.text2, anchor: 'end' }));
   // selective direct labels
-  out.push(text(sx(best.n), sy(best.greedy) - 14, `best ${f3(best.greedy)}`, { size: 14, anchor: 'middle', mono: true, weight: 600 }));
-  out.push(text(sx(460) + 2, sy(base) - 14, f3(base), { size: 13, anchor: 'middle', mono: true, fill: C.text2 }));
+  out.push(text(sx(best.n), sy(best.greedy) - 14, `best ${f3(best.greedy)}`, { size: 14, anchor: 'middle', weight: 600 }));
+  out.push(text(sx(460) + 2, sy(base) - 14, f3(base), { size: 13, anchor: 'middle', fill: C.text2 }));
   const last = CURVE[CURVE.length - 1];
   out.push(text(sx(last.n) + 14, sy(last.greedy) + 5, 'greedy', { size: 14, fill: C.text1, weight: 600 }));
   out.push(text(sx(last.n) + 14, sy(mean(last.card)) + 14, 'sampled', { size: 14, fill: C.text1, weight: 600 }));
@@ -203,12 +214,12 @@ function plateau() {
   out.push(text(sx(last.n) + 14, sy(mean(last.card)) + 46, 'bar = min–max', { size: 12, fill: C.text2 }));
   // verdict block
   const vx = 1010;
-  out.push(text(vx, 190, 'VERDICT', { size: 12, fill: C.text3, mono: true }));
-  out.push(text(vx, 222, 'PLATEAU', { size: 26, weight: 700, fill: C.accent, mono: true }));
+  out.push(text(vx, 190, 'Verdict', { size: 12, fill: C.text3 }));
+  out.push(text(vx, 222, 'Plateau', { size: 26, weight: 700, fill: C.accent }));
   const lines = ['Best gain over N=460:', `${(best.greedy - base).toFixed(3)}, under the 0.05`, 'rule fixed before any', 'arm was trained.', '',
     'More compute on the', 'same data was worse,', 'so it isn\'t starvation.'];
   lines.forEach((l, i) => out.push(text(vx, 256 + i * 22, l, { size: 14, fill: C.text2 })));
-  out.push(text(48, 610, `Source: ${SRC.curve}.`, { size: 12, fill: C.text3, mono: true }));
+  out.push(text(48, 610, `Source: ${SRC.curve}.`, { size: 12, fill: C.text3 }));
   return svg({
     w, h, id: 'plateau',
     title: 'Data-scale curve: tool-call accuracy plateaus between 460 and 10,000 training examples',
@@ -246,16 +257,16 @@ function flywheel() {
     const bx = x - bw / 2, by = y - bh / 2;
     out.push(`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="${C.panel}"` +
       ` stroke="${i === 5 ? C.accent : C.line}" stroke-width="${i === 5 ? 2 : 1.5}"/>`);
-    out.push(text(bx + 18, by + 32, s.id, { size: 18, weight: 700, mono: true, fill: C.accent }));
+    out.push(text(bx + 18, by + 32, s.id, { size: 18, weight: 700, fill: C.accent }));
     out.push(text(bx + 60, by + 32, s.verb, { size: 19, weight: 600 }));
     out.push(text(bx + 18, by + 58, s.what, { size: 14, fill: C.text2 }));
-    out.push(text(bx + 18, by + 84, s.here, { size: 13, fill: C.text1, mono: true }));
+    out.push(text(bx + 18, by + 84, s.here, { size: 13, fill: C.text1 }));
   });
   out.push(text(cx, cy - 34, 'Round 1: task-difficulty classifier', { size: 16, anchor: 'middle' }));
   out.push(text(cx, cy - 12, '3.2 GB tuned model matched a 5.8 GB hybrid', { size: 14, anchor: 'middle', fill: C.text2 }));
   out.push(text(cx, cy + 22, 'Round 2: tool-call emission', { size: 16, anchor: 'middle' }));
   out.push(text(cx, cy + 44, '3.2 GB tuned model: 0.82 vs 0.62 for a 9.5 GB one', { size: 14, anchor: 'middle', fill: C.text2 }));
-  out.push(text(48, 734, `Source: ${SRC.repro}, §1 pipeline table and summary.`, { size: 12, fill: C.text3, mono: true }));
+  out.push(text(48, 734, `Source: ${SRC.repro}, §1 pipeline table and summary.`, { size: 12, fill: C.text3 }));
   return svg({
     w, h, id: 'flywheel',
     title: 'The S1–S6 small-language-model conversion loop as implemented in aria-llmops',
@@ -280,7 +291,7 @@ function architecture() {
   const arrow = (d, { accent = false, label, lx, ly, anchor = 'start' } = {}) => {
     out.push(`<path d="${d}" fill="none" stroke="${accent ? C.accent : C.text3}" stroke-width="${accent ? 2 : 1.5}"` +
       ` marker-end="url(#${accent ? 'arrow-a' : 'arrow'})"/>`);
-    if (label) out.push(text(lx, ly, label, { size: 12, fill: C.text2, anchor, mono: true }));
+    if (label) out.push(text(lx, ly, label, { size: 12, fill: C.text2, anchor }));
   };
   out.push(text(48, 62, 'Homelab: one k3s node, run like a platform', { size: 30, weight: 600 }));
   out.push(text(48, 94, 'Everything inside the cluster is declared in Git and reconciled by Argo CD. Highlighted: the alert path.',
@@ -294,7 +305,7 @@ function architecture() {
 
   // cluster frame
   out.push(`<rect x="300" y="120" width="860" height="500" rx="14" fill="none" stroke="${C.line}" stroke-width="1.5" stroke-dasharray="2 6"/>`);
-  out.push(text(318, 146, 'k3s v1.34 · single node', { size: 12, fill: C.text3, mono: true }));
+  out.push(text(318, 146, 'k3s v1.34 · single node', { size: 12, fill: C.text3 }));
 
   box(330, 160, 250, 62, 'Traefik ingress', 'sub-path routing + middlewares');
   box(330, 300, 250, 62, 'Argo CD', 'App-of-Apps, reconciles all');
@@ -321,7 +332,7 @@ function architecture() {
   arrow('M755 532V681H932', { accent: true, label: 'enriched alert', lx: 765, ly: 670 });
   arrow('M640 345H612V700H932', { label: 'raw alert (also)', lx: 600, ly: 600, anchor: 'end' });
 
-  out.push(text(48, 770, `Source: ${SRC.mm}. Cloudflare hop: this site's homelab case study.`, { size: 12, fill: C.text3, mono: true }));
+  out.push(text(48, 770, `Source: ${SRC.mm}. Cloudflare hop: this site's homelab case study.`, { size: 12, fill: C.text3 }));
   return svg({
     w, h, id: 'homelab-arch',
     title: 'Homelab architecture: Cloudflare to Traefik on k3s, Argo CD GitOps, Prometheus and Loki, AI-enriched alerts to Discord',
@@ -337,7 +348,133 @@ function architecture() {
   });
 }
 
+// --- card graphics: one per project, 720x480 --------------------------------
+// Used on projects.html and in each case study's header. They render at about
+// half size, so nothing here is set below 24px. Colour follows the train map.
+const LINE = { aria: '#e27ea6', repro: '#29abe2', homelab: '#e0344f', web: C.accent };
+const card = (id, title, desc, body) => svg({ w: 720, h: 480, id, title, desc, body: body.join('\n') });
+const bar = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${fill}"/>`;
+
+function cardReproduction() {
+  const [tuned, native, , base] = ARMS;
+  const X = 48, W = 624, y = (v) => v * W;
+  return card('card-repro', 'Correct tool calls: tuned 3.2 GB model 0.82, purpose-built 9.5 GB model 0.62',
+    `Two bars. The small model scored ${f3(base.score)} before tuning and ${f3(tuned.score)} after; the 9.5 GB tool model scored ${f3(native.score)}. Source: ${SRC.repro}, section 3.`, [
+      text(X, 70, 'Correct tool calls, 61 unseen tasks', { size: 24, fill: C.text3 }),
+      text(X, 140, 'My tuned model, 3.2 GB', { size: 25 }), text(X + W, 140, tuned.score.toFixed(2), { size: 44, anchor: 'end' }),
+      bar(X, 160, W, 34, C.line), bar(X, 160, y(tuned.score), 34, LINE.repro), `<rect x="${X}" y="160" width="${y(base.score)}" height="34" rx="4" fill="#3f6b80"/>`,
+      text(X, 228, `${base.score.toFixed(2)} before tuning`, { size: 24, fill: C.text3 }),
+      text(X, 320, 'Purpose-built model, 9.5 GB', { size: 25 }), text(X + W, 320, native.score.toFixed(2), { size: 44, anchor: 'end' }),
+      bar(X, 340, W, 34, C.line), bar(X, 340, y(native.score), 34, C.mute),
+      text(X, 430, 'A third of the memory, 0.20 more accurate', { size: 24, fill: C.text2 })
+    ]);
+}
+
+function cardMeshwatch() {
+  // projects/meshwatch.html: $5.12/month, 60% under serverless.
+  const cost = 5.12, under = 0.6, X = 48, W = 624, own = W * (1 - under);
+  const sig = ['Metrics', 'Logs', 'Traces'].map((t, i) => {
+    const x = X + i * 216;
+    return `<circle cx="${x + 9}" cy="411" r="9" fill="none" stroke="${LINE.homelab}" stroke-width="5"/>` + text(x + 30, 420, t, { size: 25 });
+  });
+  return card('card-mesh', 'MeshWatch costs $5.12 a month, 60% less than serverless',
+    'Two bars comparing monthly cost: MeshWatch at $5.12 is 40% of the serverless equivalent. It covers metrics, logs and traces. Source: evince55/career-portal projects/meshwatch.html.', [
+      text(X, 70, 'Monthly cost', { size: 24, fill: C.text3 }),
+      text(X, 156, `$${cost}`, { size: 84 }),
+      bar(X, 184, own, 34, LINE.homelab), text(X + own + 18, 210, 'MeshWatch', { size: 25 }),
+      bar(X, 238, W, 34, C.mute), text(X, 306, 'The serverless equivalent', { size: 25, fill: C.text2 }),
+      ...sig
+    ]);
+}
+
+function cardMonitoring() {
+  // projects/monitoring-stack.html: 20 Grafana panels, 7 alert rules, 5 services.
+  const out = [text(48, 70, 'All of it declared in one Git repo', { size: 24, fill: C.text3 })];
+  for (let i = 0; i < 20; i++) {
+    const x = 48 + (i % 5) * 84, y = 104 + Math.floor(i / 5) * 66;
+    out.push(`<rect x="${x}" y="${y}" width="74" height="56" rx="4" fill="${C.panel}" stroke="${C.line}" stroke-width="2"/>`);
+    out.push(`<path d="M${x + 12} ${y + 40}l16 -${8 + (i * 7) % 14}l16 ${4 + (i * 5) % 8}l18 -${8 + (i * 3) % 12}" fill="none" stroke="${C.text3}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`);
+  }
+  for (let i = 0; i < 7; i++) out.push(`<circle cx="${522 + (i % 4) * 44}" cy="${126 + Math.floor(i / 4) * 44}" r="13" fill="${LINE.homelab}"/>`);
+  out.push(text(48, 430, '20 panels', { size: 40 }), text(508, 430, '7 alerts', { size: 40 }));
+  out.push(text(508, 250, 'watching', { size: 24, fill: C.text3 }), text(508, 284, '5 services', { size: 25 }));
+  return card('card-monitoring', '20 Grafana panels and 7 alert rules, declared in Git',
+    'A pictogram: twenty dashboard panels and seven alert rules covering five services. Panel lines are decorative. Source: evince55/career-portal projects/monitoring-stack.html.', out);
+}
+
+function cardMinecraft() {
+  // README.md "Discord bot — 12 slash commands". The three that ask the local model are filled.
+  const cmds = ['/status', '/players', '/tps', '/uptime', '/session', '/top-players', '/whitelist', '/backup', '/help', '/ai-status', '/analyze-lag', '/summarize'];
+  const out = [text(48, 70, 'Run the server from Discord', { size: 24, fill: C.text3 })];
+  cmds.forEach((c, i) => {
+    const x = 48 + (i % 3) * 212, y = 100 + Math.floor(i / 3) * 66, ai = i > 8;
+    out.push(`<rect x="${x}" y="${y}" width="200" height="54" rx="6" fill="${ai ? LINE.homelab : C.panel}" stroke="${ai ? LINE.homelab : C.line}" stroke-width="2"/>`);
+    out.push(text(x + 18, y + 36, c, { size: 25, weight: ai ? 700 : 400, fill: ai ? '#ffffff' : C.text1 }));
+  });
+  out.push(text(48, 424, '12 commands', { size: 40 }), text(672, 424, 'red ones ask a local model', { size: 24, fill: C.text2, anchor: 'end' }));
+  return card('card-minecraft', 'Twelve Discord slash commands run the Minecraft server',
+    `The commands: ${cmds.join(', ')}. The last three ask a local language model. Source: ${SRC.mm}, Discord bot table.`, out);
+}
+
+function cardAzure() {
+  // projects/azure-functions.html: check every 15 min, 5-minute dedup window.
+  const X = 60, W = 600, at = (m) => X + (m / 60) * W;
+  const out = [text(48, 70, 'Checks from outside, every 15 minutes', { size: 24, fill: C.text3 }),
+    `<path d="M${X} 138H${X + W}" stroke="${LINE.homelab}" stroke-width="8" stroke-linecap="round"/>`];
+  for (const m of [0, 15, 30, 45, 60]) {
+    out.push(`<circle cx="${at(m)}" cy="138" r="13" fill="${C.surface}" stroke="${C.text1}" stroke-width="6"/>`);
+    out.push(text(at(m), 188, `:${String(m % 60).padStart(2, '0')}`, { size: 24, fill: C.text2, anchor: 'middle' }));
+  }
+  out.push(`<rect x="48" y="246" width="330" height="110" rx="6" fill="${C.panel}" stroke="${C.line}" stroke-width="2" stroke-dasharray="6 6"/>`);
+  for (let i = 0; i < 7; i++) out.push(`<circle cx="${84 + i * 43}" cy="301" r="12" fill="${LINE.homelab}"${i ? ' opacity="0.45"' : ''}/>`);
+  out.push(`<path d="M396 301H500" fill="none" stroke="${C.text3}" stroke-width="4" marker-end="url(#arrow)"/>`);
+  out.push(`<rect x="520" y="246" width="152" height="110" rx="6" fill="${LINE.homelab}"/>`, text(596, 316, '1 alert', { size: 34, anchor: 'middle', fill: '#ffffff' }));
+  out.push(text(48, 412, 'Repeats inside 5 minutes', { size: 25 }), text(48, 444, 'become one Discord message', { size: 24, fill: C.text2 }));
+  return card('card-azure', 'Health checks every 15 minutes; repeats inside 5 minutes become one alert',
+    'A one-hour timeline with a check at each quarter hour, above a five-minute window that folds repeated alerts into one. The number of repeats is illustrative. Source: evince55/career-portal projects/azure-functions.html.', out);
+}
+
+function cardAudio() {
+  // The real response of Aria's Bass Boost preset, from the same maths as demos/eq/.
+  const preset = PRESETS.find((p) => p.name === 'Bass Boost');
+  const bands = graphicBands(preset.gains), X0 = 48, X1 = 672, Y0 = 300, k = 26;
+  const fs = logFrequencies(200), x = (f) => X0 + (Math.log(f / 20) / Math.log(1000)) * (X1 - X0);
+  const pts = fs.map((f) => `${x(f).toFixed(1)} ${(Y0 - responseDb(bands, f, 48000) * k).toFixed(1)}`);
+  const out = [text(48, 70, 'Bass Boost, as Aria’s EQ shapes it', { size: 24, fill: C.text3 })];
+  for (const db of [0, 3, 6]) out.push(`<path d="M${X0} ${Y0 - db * k}H${X1}" stroke="${C.line}" stroke-width="2"/>`, text(X1, Y0 - db * k - 8, db ? `+${db} dB` : '0 dB', { size: 24, fill: C.text3, anchor: 'end' }));
+  out.push(`<path d="M${X0} ${Y0}L${pts.join('L')}L${X1} ${Y0}Z" fill="${LINE.aria}" opacity="0.18"/>`, `<path d="M${pts.join('L')}" fill="none" stroke="${LINE.aria}" stroke-width="6" stroke-linejoin="round"/>`);
+  for (const [f, l] of [[32, '32 Hz'], [250, '250'], [1000, '1k'], [4000, '4k'], [16000, '16k']]) out.push(text(x(f), 344, l, { size: 24, fill: C.text2, anchor: 'middle' }));
+  out.push(text(48, 430, 'Measure, correct, verify', { size: 40 }));
+  return card('card-audio', 'Frequency response of Aria’s Bass Boost preset',
+    `The computed response of the ten-band preset (gains ${preset.gains.join(', ')} dB). Source: evince55/Aria Views/Player/EqualizerView.swift, evaluated with demos/eq/eq-core.js.`, out);
+}
+
+function cardPortal() {
+  // Real contrast ratios, computed from css/tokens.css the way tests/design-tokens.mjs does.
+  const css = readFileSync(new URL('../css/tokens.css', import.meta.url), 'utf8');
+  const tok = (n) => css.match(new RegExp(`--${n}:\\s*(#[0-9a-f]{6})`, 'i'))[1];
+  const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const bg = tok('bg-0'), ratio = (h) => { const [a, b] = [lum(h), lum(bg)].sort((p, q) => q - p); return (a + 0.05) / (b + 0.05); };
+  const rows = [['Headings', 'text-1'], ['Body text', 'text-2'], ['Captions', 'text-3'], ['Links', 'accent-home']];
+  const out = [text(48, 70, 'A test fails the build under 4.5 : 1', { size: 24, fill: C.text3 }), `<rect x="48" y="98" width="624" height="280" rx="6" fill="${bg}"/>`];
+  const list = rows.map(([label, n], i) => {
+    const v = ratio(tok(n)).toFixed(1), y = 150 + i * 64;
+    out.push(`<circle cx="86" cy="${y - 10}" r="13" fill="${tok(n)}"/>`, text(118, y, label, { size: 25, fill: tok(n) }), text(640, y + 2, `${v} : 1`, { size: 32, fill: tok(n), anchor: 'end' }));
+    return `${label} ${v}:1`;
+  });
+  out.push(text(48, 440, 'No framework, no build step', { size: 40 }));
+  return card('card-portal', 'Contrast ratios of this site’s text colours, checked by a test',
+    `${list.join('; ')}, each against the page background. Source: evince55/career-portal css/tokens.css.`, out);
+}
+
 write('llm-orchestrator/heldout-comparison.svg', heldOut());
 write('llm-orchestrator/data-plateau.svg', plateau());
 write('llm-orchestrator/flywheel-s1-s6.svg', flywheel());
 write('homelab/architecture.svg', architecture());
+write('llm-orchestrator/card.svg', cardReproduction());
+write('meshwatch/card.svg', cardMeshwatch());
+write('monitoring-stack/card.svg', cardMonitoring());
+write('azure-functions/card.svg', cardAzure());
+write('audio/card.svg', cardAudio());
+write('career-portal/card.svg', cardPortal());
+write('minecraft-monitoring/card.svg', cardMinecraft());

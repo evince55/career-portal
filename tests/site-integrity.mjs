@@ -118,9 +118,9 @@ describe('site integrity', () => {
     }
   });
 
-  it('service worker cache is v27 and every precached asset exists on disk', () => {
+  it('service worker cache is v29 and every precached asset exists on disk', () => {
     const sw = read('service-worker.js');
-    assert.ok(sw.includes("'career-portal-v27'"), 'cache name must be career-portal-v27');
+    assert.ok(sw.includes("'career-portal-v29'"), 'cache name must be career-portal-v29');
     const listMatch = sw.match(/ASSETS_TO_CACHE = \[([\s\S]*?)\]/);
     assert.ok(listMatch, 'ASSETS_TO_CACHE not found');
     const assets = [...listMatch[1].matchAll(/'(\/[^']*)'/g)].map((m) => m[1]).filter((a) => a !== '/');
@@ -242,6 +242,36 @@ describe('site integrity', () => {
     const index = read('projects.html');
     for (const page of CASE_STUDIES) {
       assert.ok(index.includes(page), `${page} exists but nothing links to it from projects.html`);
+    }
+  });
+
+  it('every local file a page or stylesheet points at exists', () => {
+    // Deleting a font or image otherwise fails silently: the page still renders,
+    // just with a fallback face or an empty box.
+    const css = ['css', 'css/pages'].flatMap((d) => readdirSync(new URL(`../${d}`, import.meta.url))
+      .filter((f) => f.endsWith('.css')).map((f) => `${d}/${f}`));
+    let checked = 0;
+    for (const file of [...PAGES, 'offline.html', 'demos/eq/index.html', 'demos/eq/eq.css', 'scripts/og-card.html', ...css]) {
+      const refs = [...read(file).matchAll(/(?:src|srcset|href)="([^"\s]+)"|url\(["']?([^"')]+)["']?\)/g)].map((m) => m[1] ?? m[2]);
+      for (const ref of refs) {
+        if (/^(?:[a-z]+:|\/\/|#|%23)/i.test(ref)) continue;
+        const { pathname } = new URL(ref, `http://x/${file}`);
+        const path = pathname.slice(1);
+        if (path === '' || path.endsWith('/')) { assert.ok(onDisk(`${path}index.html`), `${file}: ${ref} has no index.html`); continue; }
+        assert.ok(onDisk(path) || onDisk(`${path}.html`), `${file}: ${ref} does not exist`);
+        checked += 1;
+      }
+    }
+    assert.ok(checked > 100, 'the reference scan matched almost nothing; its pattern is broken');
+  });
+
+  it('every project card and case study leads with a picture that has alt text', () => {
+    const index = read('projects.html');
+    assert.equal(index.match(/class="pmedia/g).length, CASE_STUDIES.length);
+    for (const page of ['projects.html', ...CASE_STUDIES]) {
+      const html = read(page);
+      assert.ok(html.includes('class="pmedia'), `${page}: no project picture`);
+      for (const [img] of html.matchAll(/<img\b[^>]*>/g)) assert.match(img, /\balt="[^"]+"/, `${page}: image without alt text: ${img}`);
     }
   });
 });

@@ -29,7 +29,7 @@ Design contract: `docs/superpowers/specs/2026-07-03-site-redesign-design.md` (sp
 - `css/base.css` — component classes shared by all pages (nav, cards, chips, stats, forms, palette).
   The class contract is documented in the plan (Task 3/5). Pages copy the canonical nav/footer markup.
 - `css/pages/*.css` — one file per page family. Page CSS may use tokens; it must not redefine them.
-- Fonts are **self-hosted** in `fonts/` (Space Grotesk display, JetBrains Mono data; body = system stack).
+- Fonts are **self-hosted** in `fonts/` (Bricolage Grotesque display, Instrument Sans body, JetBrains Mono code).
   No Google Fonts CDN.
 
 ### JS modules (`js/`)
@@ -37,12 +37,10 @@ Design contract: `docs/superpowers/specs/2026-07-03-site-redesign-design.md` (sp
 |--------|------|
 | `palette.js` | Ctrl+K command palette (nav + personality commands). WAI-APG combobox pattern. Pure parts unit-tested. |
 | `project-catalog.js` | Project metadata + v2 fields (`slug`, `outcome`, `caseStudyUrl`) |
-| `motion.js` + `js/vendor/anime.esm.min.js` | anime.js v4 motion layer (hero entrance, count-ups, staggered reveals, diagram line-drawing). Loaded only when motion is allowed; progressive-enhancement contract — never hides content unless the reveal is guaranteed. |
 | `home-live.js` | Fetches minecraft-stats.json for the landing page live chips (3s timeout, graceful fallback) |
-| `three-hero.js` + `js/vendor/three.module.min.js` | Lazy synthwave hero background on index only. Never loads under reduced-motion/saveData/mobile/no-WebGL. Vendored, version pinned in the file header. |
-| `contact.js` | Contact page terminal + accessible form. POSTs to the `/api/contact` Pages Function; on any non-2xx or network error it falls back to the mailto: link the `<form>` already points at, so the no-JS baseline and the JS path reach the same inbox. |
-| `service-worker.js` | PWA cache **`career-portal-v22`**. Network-first for navigations, cache-first (ignoreSearch) for assets. Precache list is validated against disk by `tests/site-integrity.mjs`. |
-| `pwa.js`, `performance.js`, `scroll-reveal.js`, `utils/helpers.js` | unchanged roles from v1 |
+| `contact.js` | Contact page form. POSTs to the `/api/contact` Pages Function; on any non-2xx or network error it falls back to the mailto: link the `<form>` already points at, so the no-JS baseline and the JS path reach the same inbox. |
+| `service-worker.js` | PWA cache **`career-portal-v29`**. Network-first for navigations, cache-first (ignoreSearch) for assets. Precache list is validated against disk by `tests/site-integrity.mjs`. |
+| `pwa.js`, `performance.js`, `utils/helpers.js` | unchanged roles from v1 |
 
 Removed in v2 (do not resurrect): `terminal.js`, `achievements.js`, `audio.js`, `ai-assistant.js`, `mobile-nav.js`,
 `three-{init,grid,geometries,manager}.js`, `css/styles.css`, `writeups-data.js` (case-study
@@ -89,22 +87,12 @@ guardrail), `site-integrity.mjs` (pages ↔ catalog ↔ service worker ↔ sitem
   styles in `css/pages/`
 - Copy tone: plain, concrete, outcome-led, early-career-honest
 
-## Hero backdrop & media drop-in
+## Project pictures
 
-The home hero backdrop is a single full-screen fragment shader (`js/three-hero.js`,
-synthwave sun + perspective grid + starfield), loaded lazily and only for motion-safe,
-non-saveData, ≥768px, WebGL-capable clients; otherwise the CSS gradient `.hero__bg-fallback`
-shows. `.ico` UI glyphs come from `/icons/ui` (Lucide, ISC) and brand logos from `/icons/tech`
-(Simple Icons CC0 + an authored LinkedIn mark), all tinted via the `.ico` / `.chip[data-tech]`
-CSS masks.
-
-**To use a Higgsfield (or any) hero video/image:** drop a `.hero__media` element with
-`data-hero-media` inside `.hero__bg` in `index.html` — e.g.
-`<video class="hero__media" data-hero-media autoplay muted loop playsinline poster="/img/hero-poster.jpg"><source src="/img/hero.webm" type="video/webm"></video>`
-(a plain `<img class="hero__media" data-hero-media>` also works). It takes over automatically:
-the WebGL shader is skipped, and a left scrim (`.hero:has(.hero__media)::after`) keeps the copy
-legible. Add the media file(s) to the service-worker precache and bump the cache name. Keep a
-poster for reduced-motion / no-autoplay clients.
+Every project card and case-study header shows one picture (`.pmedia` in `css/base.css`): a real
+screenshot, or `img/projects/<slug>/card.svg`. All SVG charts come from
+`node scripts/build-project-charts.mjs`; edit the script, not the SVGs. `og/card.jpg` is a screenshot of
+`scripts/og-card.html` at 1200x630.
 
 ## Live homelab stats pipeline
 

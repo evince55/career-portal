@@ -159,7 +159,7 @@ function draw() {
   }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, cw, ch);
-  g.font = `11px ${css('--font-mono') || 'monospace'}`;
+  g.font = `11px ${css('--font-sans') || 'sans-serif'}`;
 
   // grid
   g.lineWidth = 1;
@@ -196,7 +196,7 @@ function draw() {
     }
     g.lineTo(cw - PAD.r, ch - PAD.b);
     g.closePath();
-    g.fillStyle = 'rgba(179, 172, 159, 0.14)';
+    g.fillStyle = 'rgba(196, 189, 179, 0.14)';
     g.fill();
   }
 
@@ -210,7 +210,7 @@ function draw() {
     const y = yOf(clamp(responseDb([sel], f, sr), -DB_RANGE, DB_RANGE));
     if (i === 0) g.moveTo(xOf(f), y); else g.lineTo(xOf(f), y);
   });
-  g.strokeStyle = 'rgba(224, 165, 38, 0.45)';
+  g.strokeStyle = 'rgba(233, 166, 92, 0.45)';
   g.lineWidth = 1.25;
   g.setLineDash([4, 4]);
   g.stroke();
@@ -223,7 +223,7 @@ function draw() {
   for (const [x, y] of pts) g.lineTo(x, y);
   g.lineTo(pts[pts.length - 1][0], yOf(0));
   g.closePath();
-  g.fillStyle = state.enabled ? 'rgba(224, 165, 38, 0.12)' : 'rgba(148, 141, 128, 0.08)';
+  g.fillStyle = state.enabled ? 'rgba(233, 166, 92, 0.12)' : 'rgba(168, 161, 153, 0.08)';
   g.fill();
   g.beginPath();
   pts.forEach(([x, y], i) => (i === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
